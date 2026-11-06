@@ -233,7 +233,7 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   Hinglish. The user wants an 18+ section; Claude will not write, extract or
   curate the sexual training data (recommended: the user prepares it, trained
   as a separate adapter loaded only after the age gate). The user offered a
-  real long chat as data: it is the user's own chat with his ex, who agreed
+  real long chat as data: it is the user's own chat with their ex, who agreed
   to its use before they broke up. It is in Bengali, so it is not used for now;
   if Banglish resumes, use it as a style reference, anonymised (names, places,
   numbers removed), without the explicit parts.
