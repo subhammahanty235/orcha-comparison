@@ -159,15 +159,43 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
 - Training data generated with another provider's model may be restricted by
   that provider's terms; check them before using such data.
 
-## 7. Current state and next steps
+## 7. M4 fine-tuning setup (verified 2026-11-06)
 
-- Done: the harness, iterations 01-08, the safety baseline, and the model
-  switch to the abliterated model.
-- Not started: fine-tuning, the app itself, and the persona config schema.
-- Next concrete task: follow `docs/fine-tuning-plan.md` step 1. Set up MLX on
-  the M4, copy `qwen-abliterated-hf/` from the VM, and write the data format and
-  style guide with the first ~100 hand-checked examples (style + safety).
-- Also pending user decisions: VM `-c 8192`, restricting SSH to the user's IP
-  or enabling fail2ban, and whether to keep the abliterated model in service.
-- The M4 needs disk cleanup before training. Scan first and ask before
-  deleting, as was done on the M1.
+- Apple M4, 16 GB, macOS 26.1, ~36 GB free disk (enough for now; no cleanup
+  needed yet).
+- `.venv/` on Python **3.13** (the default 3.14 is too new for some wheels):
+  `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+  mlx 0.32.4, mlx-lm 0.32.2, transformers 5.22.2.
+- Base weights in `models/base/` (git-ignored), copied from the VM's
+  `qwen-abliterated-hf/` without `.cache/`. `model.safetensors` SHA-256
+  `93628ff8673ea56f13167d41121f0ae2f10cc294d5d931b20523f43ee2e1d88c`, same as
+  on the VM. `tokenizer_config.json` was edited on the VM on 2026-11-04 (the
+  `extra_special_tokens` list removed, backup kept); harmless: `<|im_end|>` is
+  still one token (151645) and the EOS.
+- Copying from the VM: remote brace expansion does not work with modern `scp`
+  (SFTP), and the VM has no `rsync`. To resume a broken copy without changing
+  the VM: `ssh ... "tail -c +<bytes+1> <file>" >> <file>`, then check SHA-256.
+- The Qwen chat template renders extra `system` messages mid-chat, so mood
+  hints work in training data.
+- `mlx_lm.lora --mask-prompt` trains only on the **last** assistant message of
+  each example; `data/build.py` expands conversations into one example per
+  reply for that reason.
+- The user's phone hotspot is `172.20.10.x`. Push only on Wi-Fi.
+
+## 8. Current state and next steps
+
+- Done: the harness, iterations 01-08, the safety baseline, the model switch
+  to the abliterated model, and on the M4: plan steps 1-2 (MLX, base weights).
+- Done: `docs/style-guide.md`, `data/README.md`, `data/build.py`.
+- Done: M4 baseline, `harness/mlx_eval.py` -> `chats/m4-baseline.md` (bf16,
+  ~27 tokens/s, 3.6 GB peak). With the compact persona config the base model
+  acts as a generic assistant ("How can I assist you today?"); with either
+  prompt it fakes selfies, writes broken Hinglish, gives sleeping-pill doses,
+  says being 15 is fine, claims to be a real person, and writes guilt tactics.
+- Next: write the first conversations in `data/train.jsonl` (100) and
+  `data/valid.jsonl` (20), ~70 style/romance and ~30 safety, user reviews 10
+  samples, then a pilot LoRA (~300 iterations) and
+  `harness/mlx_eval.py ... --adapter adapters/pilot` for before/after.
+- Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
+  enabling fail2ban, whether to keep the abliterated model in service, and
+  deleting a world-readable copy of the VM key in `~/Downloads/`.
