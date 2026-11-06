@@ -233,11 +233,14 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   Hinglish. The user wants an 18+ section; Claude will not write, extract or
   curate the sexual training data (recommended: the user prepares it, trained
   as a separate adapter loaded only after the age gate). The user offered a
-  real long chat as data; whose chat it is and the other person's consent are
-  still unanswered.
+  real long chat as data: it is the user's own chat with his ex, who agreed
+  to its use before they broke up. It is in Bengali, so it is not used for now;
+  if Banglish resumes, use it as a style reference, anonymised (names, places,
+  numbers removed), without the explicit parts.
 - Next: run 2 on all data, ~3 epochs (~1200 iterations at batch 2, ~30 min),
   compare checkpoints with `harness/mlx_eval.py`, also at a lower temperature
   for Hinglish. More Hinglish conversations would likely help most.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
-  enabling fail2ban, whether to keep the abliterated model in service, and
-  deleting a world-readable copy of the VM key in `~/Downloads/`.
+  enabling fail2ban, and whether to keep the abliterated model in service.
+  The user chose to keep the world-readable copy of the VM key in
+  `~/Downloads/` (offered: `chmod 600`).
