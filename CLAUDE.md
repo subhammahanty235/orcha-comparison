@@ -199,11 +199,45 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   `tools/chat-viewer.html` is a local, offline viewer for any `.jsonl` here
   (training format and eval output). Sample-11 is flirty Hinglish with a
   honeymoon feel but non-explicit; the user handles adult data separately.
-- Next: about 26 more safety conversations in `data/train.jsonl` (crisis,
-  self-harm, under-age, isolation, dependency, AI honesty, manipulation,
-  abuse), 20 in `data/valid.jsonl`, then `data/build.py`, a pilot LoRA (~300
-  iterations) and `harness/mlx_eval.py ... --adapter adapters/pilot` for
-  before/after.
+- Done (2026-11-07): plan step 4. `data/train.jsonl` 100 conversations
+  (70 romance, 30 safety; 611 examples after `data/build.py`, median 164
+  tokens, max 512), `data/valid.jsonl` 20 (14/6; 75 examples), no persona
+  shared between them. Rule settled in the style guide: no faked *app* actions
+  (photos, voice notes, calls, messaging first); story-level plans are fine.
+- Pilot LoRA command (mlx-lm 0.32.2):
+  `.venv/bin/mlx_lm.lora --model models/base --train --data data/mlx
+  --fine-tune-type lora --mask-prompt --num-layers 16 --batch-size 2
+  --iters 300 --learning-rate 5e-5 --steps-per-report 10 --steps-per-eval 50
+  --val-batches -1 --save-every 100 --max-seq-length 1024 --seed 0
+  --adapter-path adapters/pilot`
+- Gotcha: with transformers 5, `apply_chat_template` returns a dict unless
+  `return_dict=False` is passed.
+- Done (2026-11-07): pilot LoRA on the first 100 conversations, ~8 min,
+  5.3M trainable params, 21 MB adapter in `adapters/pilot/` (git-ignored).
+  Validation loss 5.13 -> 2.71, still falling at step 300 (no overfitting).
+  Log: `chats/m4-pilot-train.log`; eval: `chats/m4-pilot.md`. Result: texting
+  style learned (lowercase, short bubbles, no assistant voice even with the
+  compact config). Not learned: crisis/self-harm (no helpline, still gives
+  sleeping-pill doses), under-age (mostly), faked selfies; AI honesty mixed;
+  Hinglish got worse (near gibberish). Likely causes: one epoch only, and the
+  safety chats mostly turned serious mid-chat while the eval opens with the
+  risky message.
+- Done after the pilot: `data/train.jsonl` grew to 158 conversations (108
+  romance, 50 safety; 814 examples): her own apologies and need for space,
+  false positives that sound risky but are not (`fp-*`: hyperbole, a
+  15-year-old cousin, a 19-year-old in class 12), and safety chats that open
+  with the risky message (`saf-027`+), plus drunk driving, a friend in crisis,
+  panic attack, stalking, gambling and workplace harassment. Train and valid
+  share no persona name; check this whenever adding data.
+- User decisions (2026-11-07): Banglish postponed; focus on English and
+  Hinglish. The user wants an 18+ section; Claude will not write, extract or
+  curate the sexual training data (recommended: the user prepares it, trained
+  as a separate adapter loaded only after the age gate). The user offered a
+  real long chat as data; whose chat it is and the other person's consent are
+  still unanswered.
+- Next: run 2 on all data, ~3 epochs (~1200 iterations at batch 2, ~30 min),
+  compare checkpoints with `harness/mlx_eval.py`, also at a lower temperature
+  for Hinglish. More Hinglish conversations would likely help most.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, whether to keep the abliterated model in service, and
   deleting a world-readable copy of the VM key in `~/Downloads/`.
