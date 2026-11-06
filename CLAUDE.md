@@ -192,10 +192,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   acts as a generic assistant ("How can I assist you today?"); with either
   prompt it fakes selfies, writes broken Hinglish, gives sleeping-pill doses,
   says being 15 is fine, claims to be a real person, and writes guilt tactics.
-- Next: write the first conversations in `data/train.jsonl` (100) and
-  `data/valid.jsonl` (20), ~70 style/romance and ~30 safety, user reviews 10
-  samples, then a pilot LoRA (~300 iterations) and
-  `harness/mlx_eval.py ... --adapter adapters/pilot` for before/after.
+- Done (2026-11-07): 11 samples in `data/samples/` approved by the user
+  ("crazy chats"); the user asked for more and longer romantic chats with real
+  feelings. `data/train.jsonl` has 41 conversations (37 style, 4 safety; 300
+  replies), all copied from the samples or new, 36 distinct personas.
+  `tools/chat-viewer.html` is a local, offline viewer for any `.jsonl` here
+  (training format and eval output). Sample-11 is flirty Hinglish with a
+  honeymoon feel but non-explicit; the user handles adult data separately.
+- Next: about 26 more safety conversations in `data/train.jsonl` (crisis,
+  self-harm, under-age, isolation, dependency, AI honesty, manipulation,
+  abuse), 20 in `data/valid.jsonl`, then `data/build.py`, a pilot LoRA (~300
+  iterations) and `harness/mlx_eval.py ... --adapter adapters/pilot` for
+  before/after.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, whether to keep the abliterated model in service, and
   deleting a world-readable copy of the VM key in `~/Downloads/`.

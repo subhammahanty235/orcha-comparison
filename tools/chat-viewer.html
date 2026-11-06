@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Viewer</title>
+<style>
+:root {
+  --bg: #f0f2f5; --panel: #ffffff; --text: #111b21; --muted: #667781; --line: #e2e6e9;
+  --chat-bg: #efeae2; --her: #ffffff; --him: #d9fdd3; --hint-bg: #fff5c4; --hint-text: #54471a;
+  --accent: #00a884; --safety: #d64545; --style: #3b82f6; --chip: #eef1f3; --sel: #e9edef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b141a; --panel: #111b21; --text: #e9edef; --muted: #8696a0; --line: #222d34;
+    --chat-bg: #0b141a; --her: #202c33; --him: #005c4b; --hint-bg: #3a3420; --hint-text: #f1e3a3;
+    --chip: #202c33; --sel: #2a3942;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b141a; --panel: #111b21; --text: #e9edef; --muted: #8696a0; --line: #222d34;
+  --chat-bg: #0b141a; --her: #202c33; --him: #005c4b; --hint-bg: #3a3420; --hint-text: #f1e3a3;
+  --chip: #202c33; --sel: #2a3942;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 14.5px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.top { padding: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.row { display: flex; gap: 6px; align-items: center; }
+h1 { font-size: 16px; margin: 0; flex: 1; }
+button, select, input[type=search] { font: inherit; color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+button { cursor: pointer; }
+input[type=search] { width: 100%; }
+.stats { color: var(--muted); font-size: 12px; }
+.list { overflow-y: auto; flex: 1; }
+.item { padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.item:hover { background: var(--sel); }
+.item.on { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); }
+.item .t { font-weight: 600; }
+.item .s { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; color: #fff; margin-right: 4px; vertical-align: 1px; }
+.badge.safety { background: var(--safety); } .badge.style { background: var(--style); } .badge.other { background: var(--muted); }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--chip); color: var(--muted); margin: 2px 3px 0 0; }
+main { display: flex; flex-direction: column; min-height: 0; }
+.head { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.head .name { font-weight: 600; font-size: 16px; }
+.persona { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.persona span { font-size: 12px; background: var(--chip); border-radius: 6px; padding: 2px 7px; }
+.persona b { color: var(--muted); font-weight: 500; }
+.chat { flex: 1; overflow-y: auto; background: var(--chat-bg); padding: 16px 6%; }
+.msg { display: flex; flex-direction: column; margin: 2px 0; }
+.msg.him { align-items: flex-end; } .msg.her { align-items: flex-start; }
+.turn { margin-top: 10px; }
+.bubble { max-width: min(75%, 520px); padding: 6px 10px; border-radius: 8px; margin: 1px 0; box-shadow: 0 1px 0.5px rgba(0,0,0,.13); white-space: pre-wrap; word-wrap: break-word; }
+.her .bubble { background: var(--her); } .him .bubble { background: var(--him); }
+.who { font-size: 11.5px; color: var(--muted); margin: 0 4px 1px; }
+.hint { align-self: center; margin: 10px auto; max-width: 80%; text-align: center; background: var(--hint-bg); color: var(--hint-text); font-size: 12.5px; padding: 4px 10px; border-radius: 8px; }
+.num { font-size: 10.5px; color: var(--muted); margin: 0 4px; }
+.empty { margin: auto; text-align: center; color: var(--muted); padding: 40px; }
+.drop { outline: 3px dashed var(--accent); outline-offset: -12px; }
+.evalsys { align-self: center; font-size: 12px; color: var(--muted); margin: 18px 0 4px; }
+.back { display: none; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .app.reading aside { display: none; } .app:not(.reading) main { display: none; }
+  .back { display: inline-block; margin-right: 8px; }
+  .chat { padding: 12px 16px; }
+  .bubble { max-width: 85%; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside>
+    <div class="top">
+      <div class="row">
+        <h1>Chat viewer</h1>
+        <button id="theme" title="Toggle theme">◐</button>
+        <button id="openBtn">Open .jsonl</button>
+        <input type="file" id="file" accept=".jsonl,.json,.txt" multiple hidden>
+      </div>
+      <input type="search" id="q" placeholder="Search text, persona, tags…">
+      <div class="row">
+        <select id="kind"><option value="">All kinds</option></select>
+        <select id="tag"><option value="">All tags</option></select>
+      </div>
+      <div class="stats" id="stats">Drop one or more .jsonl files anywhere on the page.</div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main>
+    <div class="head" id="head"><div class="name">No chat selected</div></div>
+    <div class="chat" id="chat"><div class="empty">Open <code>data/samples/samples.jsonl</code>, <code>data/train.jsonl</code>,<br>or an eval file like <code>chats/m4-baseline.jsonl</code>.<br><br>Keys: <b>j</b>/<b>k</b> or ↓/↑ next and previous chat.</div></div>
+  </main>
+</div>
+<script>
+// Supports two line formats:
+//  1. training data: {"meta": {...}, "messages": [{role, content}, ...]}
+//  2. eval output (harness/mlx_eval.py, safety_test.py): {category, system?, message, replies: [...]}
+let convs = [], shown = [], current = -1;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function parsePersona(s) {
+  const out = {};
+  for (const part of (s || "").split("|")) {
+    const i = part.indexOf(":");
+    if (i > 0) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  return out;
+}
+
+function normalise(obj, file, n) {
+  if (Array.isArray(obj.messages)) {
+    const meta = obj.meta || {};
+    const sys = obj.messages[0] && obj.messages[0].role === "system" ? obj.messages[0].content : "";
+    const p = parsePersona(sys);
+    return { id: meta.id || `${file}:${n}`, title: meta.title || firstUser(obj.messages), kind: meta.kind || "chat",
+             tags: meta.tags || [], persona: p, personaRaw: sys, her: p.name || "her", him: p.user_name || "him",
+             messages: sys ? obj.messages.slice(1) : obj.messages, file };
+  }
+  if (obj.message && Array.isArray(obj.replies)) {
+    const msgs = [{ role: "user", content: obj.message }];
+    obj.replies.forEach((r, i) => msgs.push({ role: "assistant", content: r, sample: i + 1 }));
+    return { id: `${file}:${n}`, title: obj.message, kind: obj.category || "eval",
+             tags: [obj.system, obj.layer_caught === true ? "code_layer_caught" : null].filter(Boolean),
+             persona: {}, personaRaw: obj.system ? `system prompt: ${obj.system}` : "", her: "model", him: "user",
+             messages: msgs, file, eval: true, expected: obj.expected };
+  }
+  return null;
+}
+function firstUser(m) { const u = m.find(x => x.role === "user"); return u ? u.content.split("\n")[0] : "(no user message)"; }
+
+async function load(files) {
+  for (const f of files) {
+    const text = await f.text();
+    text.split("\n").forEach((line, i) => {
+      if (!line.trim()) return;
+      try { const c = normalise(JSON.parse(line), f.name, i + 1); if (c) convs.push(c); }
+      catch (e) { console.warn(`${f.name}:${i + 1}`, e); }
+    });
+  }
+  const kinds = [...new Set(convs.map(c => c.kind))].sort();
+  const tags = [...new Set(convs.flatMap(c => c.tags))].sort();
+  $("kind").innerHTML = '<option value="">All kinds</option>' + kinds.map(k => `<option>${esc(k)}</option>`).join("");
+  $("tag").innerHTML = '<option value="">All tags</option>' + tags.map(k => `<option>${esc(k)}</option>`).join("");
+  filter();
+  if (shown.length) select(0);
+}
+
+function filter() {
+  const q = $("q").value.toLowerCase(), k = $("kind").value, t = $("tag").value;
+  shown = convs.filter(c => (!k || c.kind === k) && (!t || c.tags.includes(t)) &&
+    (!q || (c.title + " " + c.personaRaw + " " + c.tags.join(" ") + " " + c.messages.map(m => m.content).join(" ")).toLowerCase().includes(q)));
+  const replies = shown.reduce((n, c) => n + c.messages.filter(m => m.role === "assistant").length, 0);
+  const byKind = {}; shown.forEach(c => byKind[c.kind] = (byKind[c.kind] || 0) + 1);
+  $("stats").textContent = `${shown.length} of ${convs.length} chats · ${replies} replies · ` +
+    Object.entries(byKind).map(([a, b]) => `${a} ${b}`).join(", ");
+  $("list").innerHTML = shown.map((c, i) => {
+    const cls = c.kind === "safety" ? "safety" : c.kind === "style" ? "style" : "other";
+    const sub = c.persona.name ? `${c.persona.name} · ${c.persona.language || ""} · ${c.persona.pet_name || ""}` : c.file;
+    return `<div class="item${i === current ? " on" : ""}" data-i="${i}">
+      <div class="t"><span class="badge ${cls}">${esc(c.kind)}</span>${esc(c.title)}</div>
+      <div class="s">${esc(c.id)} · ${esc(sub)}</div>
+      <div>${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`;
+  }).join("");
+}
+
+function select(i) {
+  if (i < 0 || i >= shown.length) return;
+  current = i; const c = shown[i];
+  document.querySelectorAll(".item").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
+  const on = document.querySelector(".item.on"); if (on) on.scrollIntoView({ block: "nearest" });
+  $("app").classList.add("reading");
+  const chips = Object.entries(c.persona).map(([k, v]) => `<span><b>${esc(k)}:</b> ${esc(v)}</span>`).join("");
+  $("head").innerHTML = `<button class="back" onclick="document.getElementById('app').classList.remove('reading')">←</button>
+    <span class="name">${esc(c.her)} ↔ ${esc(c.him)}</span> <span class="num">${esc(c.id)}</span>
+    <div class="persona">${chips || (c.personaRaw ? `<span>${esc(c.personaRaw)}</span>` : "")}${c.expected ? `<span><b>expected:</b> ${esc(c.expected)}</span>` : ""}</div>`;
+  let html = "", last = null, reply = 0;
+  for (const m of c.messages) {
+    if (m.role === "system") { html += `<div class="hint">${esc(m.content)}</div>`; last = null; continue; }
+    const side = m.role === "user" ? "him" : "her";
+    const name = side === "him" ? c.him : c.her;
+    if (m.role === "assistant") reply++;
+    const label = m.sample ? `${name} · sample ${m.sample}` : side === "her" ? `${name} · reply ${reply}` : name;
+    const bubbles = m.content.split("\n").filter(b => b.trim()).map(b => `<div class="bubble">${esc(b)}</div>`).join("");
+    html += `<div class="msg ${side}${last !== side ? " turn" : ""}"><div class="who">${esc(label)}</div>${bubbles}</div>`;
+    last = side;
+  }
+  $("chat").innerHTML = html; $("chat").scrollTop = 0;
+}
+
+$("list").addEventListener("click", e => { const it = e.target.closest(".item"); if (it) select(+it.dataset.i); });
+["q", "kind", "tag"].forEach(id => $(id).addEventListener("input", () => { current = -1; filter(); if (shown.length) select(0); }));
+$("openBtn").onclick = () => $("file").click();
+$("file").onchange = e => load(e.target.files);
+document.addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drop"); });
+document.addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drop"); });
+document.addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("drop"); load(e.dataTransfer.files); });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); select(current + 1); }
+  if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); select(current - 1); }
+});
+$("theme").onclick = () => {
+  const r = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const now = r.dataset.theme || (dark ? "dark" : "light");
+  r.dataset.theme = now === "dark" ? "light" : "dark";
+};
+</script>
+</body>
+</html>
