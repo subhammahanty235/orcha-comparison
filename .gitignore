@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+/key/
+*.key
+*.pem
+
+# Models, adapters and training output
+/models/
+/adapters/
+*.gguf
+*.safetensors
+*.npz
+
+# Python
+.venv/
+__pycache__/
+
+# Local tooling
+.DS_Store
+.claude/
