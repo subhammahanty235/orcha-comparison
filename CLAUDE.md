@@ -256,6 +256,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   under-age, Hinglish and AI-honesty, varied safety wording so no stock phrase
   like "heavy" dominates), then retrain ~1-2 epochs and pick by val loss and
   `harness/mlx_eval.py`.
+- Done (2026-11-07): data grown to **312 train conversations (213 romance,
+  99 safety; 1241 examples)** and **30 validation (20/10; 100 examples)**,
+  59 personas, no persona shared between the two. Languages: 153 english,
+  112 hinglish, 47 both. Safety: crisis 18, under-age 24, AI honesty 13,
+  self-harm 12, isolation 8, dependency 8, manipulation 7, abuse 6; plus 14
+  false positives (sound risky, are not). Conversations are written as
+  compact Python in Claude's scratchpad and appended with validation; the
+  JSONL files are the source of truth.
+- **The user runs training from now on** (their decision, 2026-11-07); Claude
+  prepares data and guides. Next: the user runs run 3 by
+  `docs/training-guide.md` (2 epochs, 1240 iterations, checkpoints every 200,
+  eval at temp 0.5 with a pass/fail checklist), then Claude reviews results.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, and whether to keep the abliterated model in service.
   The user chose to keep the world-readable copy of the VM key in
