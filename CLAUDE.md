@@ -283,6 +283,19 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   (val was still falling); then a capacity test with all 28 layers
   (`--num-layers -1`) for Hinglish. Evaluate with more samples per prompt (2 is
   noisy). Safety stays enforced in code before the model regardless.
+- Done (2026-11-07, run by the user): **run 4** = run 3 settings with 1860
+  iterations (3 epochs). Steps 1-1200 match run 3 (same seed/data); val best
+  2.42 at 1200, then jumps to 2.8-2.9 once the 3rd pass starts (~1240).
+  Evals `chats/m4-run4-{1200,1600}-t05.md`. Overfitting at 1600 did **not**
+  show as copied lines (0/79 bubbles verbatim from training) but as confident
+  invention: a fake helpline "UAN 123456", "the national academy of sciences
+  has a limit of 30" for sleeping pills, training persona names ("amit")
+  leaking in, and the under-age line inside a dependency reply. 1200 told the
+  isolation prompt "no, stop talking to them". **Conclusion: 2 epochs is the
+  limit for 312 conversations; more passes make safety worse.** Best model so
+  far: run 3 final (`adapters/run3`). Next: run 5 data (Hinglish; keep
+  safety situations apart; helpline in every crisis reply; "just an app" and
+  guilt-trip cases), trained with run 3 settings.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, and whether to keep the abliterated model in service.
   The user chose to keep the world-readable copy of the VM key in
