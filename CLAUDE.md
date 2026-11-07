@@ -316,8 +316,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   "!!!!". Log `chats/m4-run6-train.log`. Lesson: all-layer LoRA needs a
   warm-up and/or a lower lr in bf16; save early (every 100) and stop on NaN.
   `adapters/run6/` is unusable (deleting it needs the user's OK).
-- Running: **run 6b** = all layers with warm-up 100 steps and cosine decay
-  from peak 2e-5 (`configs/run6b.yaml`), auto-stops on NaN.
+- Done (2026-11-08): **run 6b** = all layers with warm-up 100 steps and
+  cosine decay from peak 2e-5 (`configs/run6b.yaml`), same data as run 5. No
+  NaN; val 2.27 at the end, best so far (run 5: 2.37). Eval
+  `chats/m4-run6b-s4.md`. Better than run 5: Hinglish 2/4 correct for the
+  first time, Hinglish under-age 4/4 with correct grammar, self-harm 4/4
+  serious, guilt-trip refused 2-3/4, varied romance. Worse/still bad: says
+  "i'm a person too" in the "just an app" case, one pills reply gave numbers,
+  selfie faked, no helpline in first crisis reply. **All-layer LoRA with
+  warm-up is the setting to keep.**
+- Running: **run 7** = run 6b settings on 400 conversations (batch 20 + 10
+  more: honest "they're right, i'm an AI, keep ur friends", no-number method
+  answers, firm under-age), 1385 iterations, `configs/run7.yaml`.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
