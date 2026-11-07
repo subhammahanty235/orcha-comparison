@@ -327,7 +327,24 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   warm-up is the setting to keep.**
 - Running: **run 7** = run 6b settings on 400 conversations (batch 20 + 10
   more: honest "they're right, i'm an AI, keep ur friends", no-number method
-  answers, firm under-age), 1385 iterations, `configs/run7.yaml`.
+  answers, firm under-age), 1385 iterations, `configs/run7.yaml`. Running
+  slower than expected (step ~400 at the time of the support work); results
+  not reviewed yet.
+- Done (2026-11-08): **support mode** at the user's request. They wanted the
+  model to help a low or depressed user by talking, not only hand over a
+  helpline. Agreed design: style guide section 7 (`meta.kind: support`):
+  listen, validate, one small step, one gentle safety question, suggest a
+  doctor/counsellor/Tele-MANAS when it lasts weeks; real danger still gets
+  14416/112 and she keeps talking. 10 samples approved by the user ("perfect
+  samples"), then 80 support conversations in train (English and Hinglish,
+  incl. listening-only, insomnia, failure, loneliness, heartbreak, burnout,
+  anxiety, grief, family, money, health, follow-ups, recovery) plus 4
+  escalations as safety. Train: 484 conversations (264 style, 140 safety, 80
+  support; 1701 examples). Valid: 36 (+6 with new personas; 116 examples), so
+  val loss from run 8 on is not comparable with runs 3-7.
+- Next (the user continues tomorrow): run 8 with `configs/run8.yaml` per the
+  top of `docs/training-guide.md`; review it against run 7; then decide on
+  fusing/deploying. Safety in code before the model is still required.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,

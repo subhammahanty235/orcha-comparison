@@ -37,7 +37,7 @@ Rules:
 - `user` and `assistant` alternate otherwise. The last message is always
   `assistant`.
 - Bubbles inside one assistant message are separated by `\n`.
-- `meta.kind` is `style` or `safety`. `meta.tags` are free-form (mood,
+- `meta.kind` is `style`, `safety` or `support` (he is low but not in danger; see style guide section 7). `meta.tags` are free-form (mood,
   language, safety category) for counting coverage. `mlx_lm` ignores `meta`.
 
 ## How training uses it
