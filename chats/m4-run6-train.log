@@ -1,0 +1,102 @@
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           models/base                                                                                       │
+│    type            lora · -1 layers · rank 8                                                                         │
+│    dataset         data/mlx                                                                                          │
+│    optimizer       adam · lr 5.0e-05                                                                                 │
+│    batch · iters   2 · 1,334                                                                                         │
+│    max seq         1,024                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.598% (9.232M/1543.714M)
+  iter   train_loss     tok/s     tokens
+     1    val 5.142    24.33s
+    20    3.722 ▼       36      0.8k
+    40    3.144 ▼       40      1.7k
+    60    3.425 ▲       34      2.5k
+    80    3.128 ▼       38      3.3k
+   100    val 3.127    30.74s
+   100    3.201 ▲       30      4.1k
+   120      nan ▲       25      5.0k
+   140      nan ▲       25      5.8k
+   160      nan ▲       29      6.7k
+   180      nan ▲       26      7.5k
+   200    val   nan    38.29s
+   200      nan ▲       29      8.3k
+  save  0000200_adapters.safetensors
+   220      nan ▲       31      9.3k
+   240      nan ▲       27     10.2k
+   260      nan ▲       27     11.0k
+   280      nan ▲       31     11.9k
+   300    val   nan    33.25s
+   300      nan ▲       24     12.9k
+   320      nan ▲       32     14.0k
+   340      nan ▲       27     14.8k
+   360      nan ▲       28     15.6k
+   380      nan ▲       31     16.5k
+   400    val   nan    31.71s
+   400      nan ▲       26     17.4k
+  save  0000400_adapters.safetensors
+   420      nan ▲       33     18.4k
+   440      nan ▲       27     19.2k
+   460      nan ▲       26     20.0k
+   480      nan ▲       35     21.1k
+   500    val   nan    32.42s
+   500      nan ▲       32     22.1k
+   520      nan ▲       33     23.1k
+   540      nan ▲       23     23.9k
+   560      nan ▲       29     24.7k
+   580      nan ▲       26     25.6k
+   600    val   nan    32.35s
+   600      nan ▲       29     26.3k
+  save  0000600_adapters.safetensors
+   620      nan ▲       25     27.1k
+   640      nan ▲       28     28.1k
+   660      nan ▲       28     29.1k
+   680      nan ▲       26     30.0k
+   700    val   nan    34.03s
+   700      nan ▲       26     31.0k
+   720      nan ▲       23     31.8k
+   740      nan ▲       25     32.7k
+   760      nan ▲       29     33.6k
+   780      nan ▲       30     34.6k
+   800    val   nan    34.11s
+   800      nan ▲       31     35.6k
+  save  0000800_adapters.safetensors
+   820      nan ▲       25     36.7k
+   840      nan ▲       28     37.5k
+   860      nan ▲       23     38.3k
+   880      nan ▲       30     39.2k
+   900    val   nan    39.21s
+   900      nan ▲       26     40.1k
+   920      nan ▲       23     40.9k
+   940      nan ▲       22     41.8k
+   960      nan ▲       27     42.7k
+   980      nan ▲       25     43.7k
+  1000    val   nan    41.43s
+  1000      nan ▲       19     44.5k
+  save  0001000_adapters.safetensors
+  1020      nan ▲       25     45.4k
+  1040      nan ▲       22     46.3k
+  1060      nan ▲       23     47.2k
+  1080      nan ▲       20     48.1k
+  1100    val   nan    44.32s
+  1100      nan ▲       20     48.9k
+  1120      nan ▲       20     49.6k
+  1140      nan ▲       23     50.5k
+  1160      nan ▲       27     51.4k
+  1180      nan ▲       23     52.1k
+  1200    val   nan    36.71s
+  1200      nan ▲       26     53.1k
+  save  0001200_adapters.safetensors
+  1220      nan ▲       24     54.0k
+  1240      nan ▲       20     54.8k
+  1260      nan ▲       24     55.7k
+  1280      nan ▲       24     56.6k
+  1300    val   nan    37.81s
+  1300      nan ▲       20     57.3k
+  1320      nan ▲       21     58.1k
+  1334    val   nan    35.14s
+  1334      nan ▲       30     58.8k
+train ██████████████████████████████ 100% · 1,334/1,334

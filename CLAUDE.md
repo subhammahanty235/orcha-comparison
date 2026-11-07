@@ -310,6 +310,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   scorer in this session undercounts Hinglish refusals; read replies too.
   Before run 5 a similarity scan found and reworded 7 training messages that
   were close to test prompts; repeat that scan whenever adding data.
+- Failed (2026-11-08): **run 6** = run 5 with `--num-layers -1` (all 28
+  layers, 9.2M trainable params) at a flat lr 5e-5. Loss became NaN between
+  steps 100 and 120; every checkpoint is all-NaN and the model only outputs
+  "!!!!". Log `chats/m4-run6-train.log`. Lesson: all-layer LoRA needs a
+  warm-up and/or a lower lr in bf16; save early (every 100) and stop on NaN.
+  `adapters/run6/` is unusable (deleting it needs the user's OK).
+- Running: **run 6b** = all layers with warm-up 100 steps and cosine decay
+  from peak 2e-5 (`configs/run6b.yaml`), auto-stops on NaN.
+- Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
+  `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
+  in the *first* reply, selfie/voice/call/location refusals, guilt trips,
+  varied greetings.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, and whether to keep the abliterated model in service.
   The user chose to keep the world-readable copy of the VM key in
