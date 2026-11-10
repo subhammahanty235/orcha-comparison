@@ -8,13 +8,13 @@ fine_tune_type: lora
 mask_prompt: true
 num_layers: -1            # all 28 layers (runs 1-5: 16)
 batch_size: 2
-iters: 2980               # 2 epochs of 2980 examples
+iters: 3424               # 2 epochs of 3424 examples
 learning_rate: 2.0e-5     # used only if lr_schedule is removed
 lr_schedule:
   name: cosine_decay      # after warm-up, the step size slowly shrinks
   warmup: 100             # first 100 steps ramp up from 0 to the peak
   warmup_init: 0.0
-  arguments: [2.0e-5, 2880, 2.0e-6]   # peak lr, decay steps, final lr
+  arguments: [2.0e-5, 3324, 2.0e-6]   # peak lr, decay steps, final lr
 steps_per_report: 20
 steps_per_eval: 100
 val_batches: -1

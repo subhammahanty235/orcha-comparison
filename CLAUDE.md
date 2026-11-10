@@ -476,6 +476,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   names). User decision: her own life is story-level and real-feeling (meals,
   bed, work), matching the clock; style guide section 8. Config
   `configs/run11.yaml` (2980 iterations, ~2 epochs). Not yet trained.
+- Added (2026-11-10) to run 11 after the user's Molly app test (good for 5
+  replies, then "dinner at 7" at 19:26, bed at 19:28 right after suggesting a
+  movie, echo, a near-verbatim repeat): cause is short training chats (only
+  26 of 2980 examples had her reply at turn 8+). Added 50 long (10-16
+  messages) and 10 very long (16-20 replies) chats: plans kept, time kept,
+  no repeated lines, self-correction when he points out a contradiction,
+  whole evenings with `t:` time jumps; +4 long valid chats. Now turn 6+:
+  275 examples (was 131), turn 8+: 73. DRY sampling
+  (`--dry-multiplier 0.8`) was tested on the VM with the real history and
+  made no difference (1/6 near-repeats either way), so it was not enabled.
+  App timezone verified (Asia/Calcutta). run 11: 1165 train conversations,
+  3424 examples, 3424 iterations; valid 58.
 - Was running (2026-11-10, Claude at the user's request): **run 10**,
   `configs/run10.yaml`, run 9 settings, 585 train conversations (+68 with the
   context block: time awareness, state, dates, facts, confusion repair,
