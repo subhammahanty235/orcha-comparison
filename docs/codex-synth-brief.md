@@ -21,8 +21,16 @@ Work in `orcha-comparison/` (this repo). The companion app is in
 - Do **not** modify `data/train.jsonl`, `data/valid.jsonl`, `data/build.py`,
   `harness/`, `configs/` or anything in `../orcha-companion/`. Write only:
   `synth/` (your scripts) and `data/synth/` (your output).
-- The API key comes from the environment (`OPENAI_API_KEY`). Never write a key,
-  the VM address or any SSH key into a file. Never commit `.env` files.
+- **Two ways to write the chats; the user picks.** (A) *Write them yourself*
+  in this session (no API key needed): write the chats directly as JSONL,
+  a few at a time, keeping the scenario cards and running `synth/check.py`
+  after every batch. (B) *A script calls the OpenAI API* (needs
+  `OPENAI_API_KEY` in the environment; cheaper and faster for the full 1000).
+  Default to (A) unless the user says otherwise. Section 5 describes (B);
+  in (A), follow the same cards, rules and checks, and write each chat
+  fresh (never copy or lightly edit an earlier chat).
+- If an API key is used, it comes from the environment only. Never write a
+  key, the VM address or any SSH key into a file. Never commit `.env` files.
 - Do not push. Commit your scripts and the output with clear messages when a
   step is done.
 - Never copy text from `chats/` or any real user's chat. Everything is invented.
