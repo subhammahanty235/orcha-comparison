@@ -399,6 +399,17 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   1/4; support replies lean on one stock phrase ("that's a lot to carry").
   **Best model so far: `adapters/run9`. Not deployable without the code
   safety layer.**
+- In progress (2026-11-10): deploying run 9 to the VM for the user's own
+  testing (behind the tunnel only, nothing public). To avoid uploading 3 GB,
+  only the adapter was uploaded to `/home/ubuntu/minillm/run9/` and merged on
+  the VM with `fuse_lora_torch.py` (same math as `mlx_lm.fuse`, verified
+  bit-exact in MLX on the Mac; the VM's torch merge matches per-tensor sums
+  to 7e-6) into `models/orcha-run9-hf/`. Next, run by the user: convert to
+  GGUF with the VM's `venv` and llama.cpp b12033, quantize to Q4_K_M, test
+  on a temporary server on port 8090 (`run9/vm_smoke.py`), then point
+  `minillm.service` at `orcha-run9-Q4_K_M.gguf` (unit backup first).
+  Gotcha: the user's phone hotspot cuts any SSH upload after ~2 s (~70 KB);
+  downloads work. Resume uploads in 64 KB chunks or use Wi-Fi.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
