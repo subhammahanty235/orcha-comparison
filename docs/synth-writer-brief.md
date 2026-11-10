@@ -138,6 +138,18 @@ U: what about sunday
 A: u said u'd take me for that long drive. i'm holding u to it
 ```
 
+## Lessons from the pilot
+
+- Stay within about 5 replies of the card's `replies` count; a first draft
+  of 90+ replies had to be rewritten.
+- Re-read every Hinglish line once for grammar and gender ("recipe batayi",
+  not "bataya"; "main thak gayi"; "tum aa gaye"); the checker can't see it.
+- No faked app actions: she doesn't send photos, voice notes or calls.
+- Real show names are fine, but don't describe their plots.
+- If the card has a small contradiction (e.g. "long distance" but the same
+  city), make it plausible (different side of the city, hostel, travel) and
+  mention it in your report.
+
 ## Check before you finish
 
 Run for your ids and fix every problem it prints (rewrite the line, don't

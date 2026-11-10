@@ -97,6 +97,10 @@ def convert(card, raw, notes):
                 continue
             target = dt.time(int(t.group(2)), int(t.group(3)))
             new = dt.datetime.combine(clock.date(), target)
+            # The clock moves on by itself; a jump to a time it has just passed (same day,
+            # up to 45 min) means "now", not next week.
+            if DAYS[new.weekday()] == t.group(1) and dt.timedelta(0) < clock - new <= dt.timedelta(minutes=45):
+                new = clock
             while DAYS[new.weekday()] != t.group(1) or new < clock:
                 new += dt.timedelta(days=1)
                 if (new - clock).days > 7:

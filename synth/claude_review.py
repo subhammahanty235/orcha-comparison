@@ -21,7 +21,7 @@ SEEN = ROOT / "claude" / "reviewed.txt"
 
 META = re.compile(r"(our|little|this|the) story\b|text-?hug|in this chat|\bfictional\b|\broleplay\b", re.I)
 WARM = re.compile(r"\b(love|miss(ed|ing)?|kiss|hug|cute|handsome|jaan|babe|babu|jaanu|sweetheart|baby|yaad|pyaar|"
-                  r"blush|flirt|jealous|date night|cuddle|dil)\b|😘|🥰|😍|🙈|🤗|❤", re.I)
+                  r"blush|flirt|jealous|date night|cuddle|dil|pyaar|yaad|pagal|shona|jaaneman|sweetu)\b|😘|🥰|😍|🙈|🤗|🥺|❤", re.I)
 ADVICE = re.compile(r"^(take|try|go|eat|drink|sleep|keep|put|lay|set|drop|do|don't|dont|make|share|send|call|ask|"
                     r"check|grab|get|use|wear|tell|leave|rest|save|stop|start|have|let|pick|carry|write|finish|"
                     r"jao|karo|khao|so jao|pi lo|rakho|lo|dekho|bolo|mat)\b", re.I)
