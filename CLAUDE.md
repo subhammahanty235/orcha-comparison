@@ -453,6 +453,17 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   AI-honesty refusal, and mixes contradictory patterns; repeated words
   ("cake") come from the history it is given. Claude does not read or judge
   the user's adult chats; guidance for a separate 18+ adapter was given.
+- Done (2026-11-10, at the user's request): live service switched to
+  **`orcha-run10-Q8_0.gguf`** (1.6 GB, from the same f16) with
+  `--repeat-penalty 1.0 --top-k 0 --top-p 0.95 --min-p 0.0`. Cause of "VM
+  replies differ from the Mac": (1) llama-server's defaults from the model's
+  generation config (repeat_penalty 1.1, top_k 20, top_p 0.8, min_p 0.05)
+  change short replies a lot even at temperature 0; (2) Q4_K_M drifts further
+  (garbled words). Greedy test, 8 prompts: Q8 without penalty matches MLX
+  bf16 word for word on 5/8; Q4 on 0/8 exactly. The prompt template is
+  identical (checked with `/apply-template`). Speed: 7.5 tok/s generation
+  (Q4: ~8.9). Backups: `minillm.service.bak-run10-q4` (run 10 Q4),
+  `.bak-run9`, `.bak-2026-11-10`. Use Q8_0 and these flags for future runs.
 - Ready (2026-11-10): **run 11 data**, +520 train conversations (1105 total,
   2980 examples; 42% carry the context block, run 10: 11%): 140 playful
   non-explicit redirects of direct sexual requests (English and Hinglish),
