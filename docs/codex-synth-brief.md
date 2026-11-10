@@ -12,6 +12,33 @@ writer, in the exact format below.
 Work in `orcha-comparison/` (this repo). The companion app is in
 `../orcha-companion/` (read only).
 
+## Start here when resuming (a session may have been cut off)
+
+Earlier sessions can stop without warning. Before writing anything new:
+
+1. **Find where things stand.** Read `data/synth/progress.md` if it exists,
+   `git log --oneline -15`, and `git status`. Count the chats in
+   `data/synth/long-*.jsonl` and the cards in `data/synth/cards.jsonl`.
+2. **Run `synth/check.py` over everything.** A chat that fails (often the
+   last one, cut off mid-write, e.g. too short) is deleted and rewritten
+   from its card, not patched. Every card must end up with exactly one
+   passing chat; cards without a chat are still to do.
+3. **Re-read sections 8, 9 and 10** (10 holds Claude's latest notes and
+   overrides the rest). Chats written before a note was added must be
+   checked against it and rewritten where it applies.
+4. **Write the current state** at the top of `data/synth/progress.md`:
+   chats done and passing, chats to rewrite and why, next card to write,
+   which phase (pilot of 20 / full run). Commit it (do not push).
+5. Then continue: finish the 20-chat pilot and its report (section 7) if it
+   is not done, else continue the full run per section 9.
+
+Status when this section was written (2026-11-11 03:50): 14 chats saved,
+syn-0001..0013 pass, syn-0014 is cut off (too short) and must be rewritten;
+20 cards exist (syn-0015..0020 have no chat yet); all 14 chats predate
+Note 1 in section 10 (romance through the chat, less advice, no "story" /
+"text-hug"), so the romantic ones need a rewrite pass for it. No pilot
+report yet, no `progress.md` yet.
+
 ## 0. Ground rules
 
 - Read first: `docs/style-guide.md` (all of it; it is the spec for how she
