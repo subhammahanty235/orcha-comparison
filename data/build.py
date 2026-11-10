@@ -103,12 +103,33 @@ def build(name, banned, synth=None):
 
 def build_synth(banned, per_chat, window):
     """Windowed examples from long synthetic chats (see the module docstring)."""
-    out, n = [], 0
+    # Claude's review layer (never edits Codex's files): reply patches applied
+    # only when the old text still matches, and chats rejected outright.
+    cdir = ROOT / "synth" / "claude"
+    patches, rejected = {}, set()
+    if (cdir / "patches.jsonl").exists():
+        for line in (cdir / "patches.jsonl").read_text().splitlines():
+            if line.strip():
+                p = json.loads(line)
+                patches.setdefault(p["id"], []).append(p)
+    if (cdir / "rejected.txt").exists():
+        rejected = {l.split()[0] for l in (cdir / "rejected.txt").read_text().splitlines()
+                    if l.strip() and not l.startswith("#")}
+    out, n, applied, stale = [], 0, 0, 0
     for src in sorted((ROOT / "synth").glob("long-*.jsonl")):
         for i, line in enumerate(src.read_text().splitlines(), 1):
             if not line.strip():
                 continue
             conv = json.loads(line)
+            if conv["meta"]["id"] in rejected:
+                continue
+            for p in patches.get(conv["meta"]["id"], []):
+                m = conv["messages"][p["index"]] if p["index"] < len(conv["messages"]) else None
+                if m and m["role"] == "assistant" and m["content"] == p["old"]:
+                    m["content"] = p["new"]
+                    applied += 1
+                else:
+                    stale += 1
             check(conv, f"synth/{src.name}:{i} ({conv['meta']['id']})", banned)
             n += 1
             msgs = conv["messages"]
@@ -120,7 +141,8 @@ def build_synth(banned, per_chat, window):
                     hist = hist[1:]
                 ctx = [msgs[j - 1]] if msgs[j - 1]["role"] == "system" else []
                 out.append({"messages": [msgs[0]] + hist + ctx + [msgs[j]]})
-    print(f"synth: {n} long chats -> {len(out)} examples ({per_chat} per chat, window {window})")
+    print(f"synth: {n} long chats ({len(rejected)} rejected, {applied} patches applied, {stale} stale) -> "
+          f"{len(out)} examples ({per_chat} per chat, window {window})")
     return out
 
 

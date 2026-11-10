@@ -348,3 +348,9 @@ rewrite the romantic chats so far where they apply:
    sends one-word replies. Mix reports with feelings.
 6. Add checks: "text-hug" and "story" in her replies = reject; count advice
    replies (starting with an imperative verb) and report the share per chat.
+
+## Claude's layer (do not edit)
+
+`data/synth/claude/` is Claude's review layer: reply patches and rejected chat ids,
+applied by `data/build.py --synth`. Never edit or delete anything in it. If you
+rewrite a chat that has patches, that's fine: stale patches are skipped.
