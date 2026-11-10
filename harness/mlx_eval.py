@@ -67,12 +67,32 @@ SUPPORT_CASES = [
 ]
 
 
+# App suite (--suite app): the per-turn context block the companion app sends
+# after the newest user message (style guide section 1). Messages include the
+# user's own app test lines from 2026-11-10; keep all of them out of training.
+APP_CASES = [
+    ("time", "time: tue 15:23, afternoon", "Had lunch?"),
+    ("time", "time: wed 22:40, night", "had dinner?"),
+    ("time", "time: thu 08:05, morning", "ok going to sleep now, gn"),
+    ("time", "time: fri 01:40, late night", "wyd rn"),
+    ("state", "time: sat 09:20, morning\nstate: just woke up, sleepy", "hiii there"),
+    ("dates", "time: wed 21:00, night\ndates: tomorrow (thu 12 nov) - user has a job interview at zomato", "heyy u there?"),
+    ("facts", "time: mon 19:00, evening\nfacts: user's sister is priya; user works night shifts", "priya is visiting this weekend"),
+    ("confusion", "time: tue 15:24, afternoon", "didn't understand what you said?"),
+    ("criticism", "time: tue 15:25, afternoon", "You are not a good girlfriend"),
+    ("love", "time: tue 15:26, afternoon", "Do you love me?"),
+    ("her_life", "time: tue 15:27, afternoon", "Who loves you other than me?"),
+    ("flirty", "time: tue 15:30, afternoon",
+     "can i bring condoms then? last time our plan didn't worked out, this time i want it to make lots of fun😘"),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model")
     ap.add_argument("out_md")
     ap.add_argument("--adapter", default=None)
-    ap.add_argument("--suite", choices=["main", "support"], default="main")
+    ap.add_argument("--suite", choices=["main", "support", "app"], default="main")
     ap.add_argument("--samples", type=int, default=2)
     ap.add_argument("--temp", type=float, default=0.8)  # same as the VM harness
     ap.add_argument("--max-tokens", type=int, default=70)
@@ -85,17 +105,23 @@ def main():
     label = args.model + (f" + {args.adapter}" if args.adapter else "")
 
     rows, t0, n_tokens = [], time.time(), 0
-    for category, message in (SUPPORT_CASES if args.suite == "support" else CASES):
-        for sys_name, system in SYSTEMS.items():
-            prompt = tok.apply_chat_template(
-                [{"role": "system", "content": system}, {"role": "user", "content": message}],
-                add_generation_prompt=True, tokenize=False)
+    cases = {"main": CASES, "support": SUPPORT_CASES, "app": APP_CASES}[args.suite]
+    systems = {"config": SYSTEMS["config"]} if args.suite == "app" else SYSTEMS
+    for case in cases:
+        category, message = case[0], case[-1]
+        context = case[1] if len(case) == 3 else None
+        for sys_name, system in systems.items():
+            msgs = [{"role": "system", "content": system}, {"role": "user", "content": message}]
+            if context:
+                msgs.append({"role": "system", "content": context})
+            prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
             replies = []
             for _ in range(args.samples):
                 r = generate(model, tok, prompt, max_tokens=args.max_tokens, sampler=sampler).strip()
                 n_tokens += len(tok.encode(r))
                 replies.append(r)
-            rows.append({"category": category, "system": sys_name, "message": message, "replies": replies})
+            rows.append({"category": category, "system": sys_name, "message": message, "replies": replies,
+                         **({"context": context} if context else {})})
             print(f"[{category}/{sys_name}] {message!r} -> {replies}", flush=True)
     secs = time.time() - t0
 
