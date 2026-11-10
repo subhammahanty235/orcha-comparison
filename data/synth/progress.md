@@ -1,0 +1,18 @@
+# Synthetic chat generation progress
+
+## Resume state — 2026-11-11
+
+- Repo status at resume: `cards.jsonl`, `long-0001.jsonl`, and `synth/check.py` had pre-existing uncommitted changes. Left those changes intact.
+- Current data: 20 cards; 14 chats saved (`syn-0001`–`syn-0014`) in `long-0001.jsonl`; 6 cards (`syn-0015`–`syn-0020`) have no chat.
+- Mechanical check: all 14 saved chats pass `synth/check.py`; 14/14 passing, distinct-reply ratio 1.0000. `syn-0014` is complete in the working tree, contrary to the stale resume snapshot.
+- Note 1 review: saved romantic chats do not meet the warmth-throughout requirement. The 11 romantic chats show only about 3%–13% of replies with obvious affection/playfulness markers, and several spend most of the chat on practical day-log updates. Rewrite applicable romantic chats from their cards; do not patch these old dialogues. Note 1's advice ceiling, no fiction/chat framing, varied endings, and emotionally engaged user also apply. Friends-only chats remain friendly.
+- Next card: rewrite `syn-0001` from its card under Note 1; continue through the applicable existing chats, then write `syn-0015`–`syn-0020` to finish the pilot. Run the checker over all chats after the rewrite/pilot batch and produce the section 7 report.
+- Phase: pilot in progress; 0/20 chats currently count as Note 1-reviewed. No pilot report yet.
+- Generation mode: in-session authoring (no `OPENAI_API_KEY` is available). No API usage/cost incurred.
+- Full run: not started. Section 9 authorizes continuing after the pilot in batches of 20, re-reading section 10 before each batch. Log each completed batch and stop at any section 9 condition.
+
+## Batch log
+
+| Batch | Chats passing | Distinct-reply ratio | Affection/advice | Notes |
+|---|---:|---:|---|---|
+| Resume audit | 14/14 mechanical | 1.0000 | Counts printed by checker | All existing chats need Note 1 review; romantic chats require rewrite. |
