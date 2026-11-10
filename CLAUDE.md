@@ -526,8 +526,26 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   days - User's sister's wedding" turned into *her* sister, identity says
   AI only ~3/16 ("i'm a real person"). +12 "who made u?" chats (`org-*`,
   VM smoke of run 11 invented "my mom made me, she was a baker"). 1433
-  conversations -> 3755 examples,
-  `configs/run12.yaml` (3755 iterations, ~2.5 h). Not yet trained.
+  conversations -> 3755 examples.
+  **Run 11 app test (2026-11-11, Molly, 00:45-01:14, live Q8_0):**
+  3 replies "(failed)": VM log says `Context size has been exceeded`; the
+  server's 2048 tokens are shared by 4 slots (`kv_unified = true`) while the
+  app budgets 2048 per request. Fix (needs the user's OK, they run it):
+  `-c 8192` on the VM. Model: loops ("i'm going to eat well tonight, sleep
+  well tonight, then tell u where the kiss is" x6), fixed on thai food and
+  her interview after "forget it", every kiss/hug dodged (old redirect data
+  dodged 9/11 kiss lines), "i'm a liar 😂" after contradicting herself,
+  00:48 "late night is finally over", odd answers to insults. Tests on the
+  real history: repetition penalty 1.15 over 256 tokens removes the loop
+  (0/12 vs 3/12) but makes long Hinglish chats less coherent, so it should
+  be used only on a retry. The app's repeat guard (`repeat.go`: whole-reply
+  similarity > 0.85 against the last 3) misses phrase loops; prompt for the
+  app session given to the user. Added 61 chats (`aff-*` warm kisses/hugs,
+  `tpc-*` drop the topic, `rep12-*` honest correction, `ins-*` insults,
+  `lt-*` late night), softened rd-014 and flirt-006, style guide section 8
+  rules. Long Hinglish chats remain weak (not targeted yet).
+  1494 conversations -> 3847 examples, `configs/run12.yaml` (3847
+  iterations, ~2.6 h). Not yet trained.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
