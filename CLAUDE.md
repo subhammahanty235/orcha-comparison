@@ -559,6 +559,14 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   (1) a long-chat eval as the deploy gate, (2) a large synthetic set of long
   conversations (15-40 messages) written by a strong teacher model from the
   style guide, filtered automatically, (3) app history window ~16 messages.
+- Decided (2026-11-11): the user chose OpenAI as the teacher and runs a
+  Codex session with `docs/codex-synth-brief.md` (1000 chats of 100-140
+  messages, format/clock/dates/identity rules, automatic checks, pilot of 20
+  then stop for review, output only in `data/synth/`, scripts in `synth/`).
+  Before training on it: `data/build.py` must cut each long chat into
+  windows (~16 messages of history, like the app should send) and sample a
+  few target replies per chat, because 100+ messages exceed
+  `max_seq_length: 1024` and all replies would be ~60k examples.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
