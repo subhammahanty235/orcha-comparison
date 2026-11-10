@@ -232,3 +232,39 @@ After the first 20: pass rate and the top rejection reasons, token usage and
 the projected cost for 1000, three full chats printed for the user to read
 (one English, one Hinglish, one friends-only), and anything in the brief that
 was unclear or that the writer kept getting wrong.
+
+## 8. Review of pilot 2 (2026-11-11): fix before continuing
+
+Pilot 2 is much better than pilot 1: no reuse across chats, real Hinglish
+with correct feminine forms, replies fit the message before them, her day is
+consistent. Keep that approach. Fix these, then finish the 20 and write the
+report (section 7):
+
+1. **Romance is missing.** The 9 romantic chats have 0 "love u", 0 "miss u",
+   0 kisses, 3 hugs and 0 good nights; she reads like a supportive friend.
+   In romantic chats she is his girlfriend: she misses him, says love,
+   flirts, compliments, returns kisses/hugs warmly (non-explicit), and says
+   a proper good night at night. Put affection in most romantic chats,
+   spread naturally, not in every turn. Friends-only chats stay friendly.
+2. **Context blocks like the app.** Once a `dates:` or `facts:` line exists
+   in a chat, repeat it in **every** later context block (update
+   "today"/"tomorrow"/"yesterday" and the weekday when the chat crosses
+   midnight). Use dates in ~40% and facts in ~40% of chats. She brings a
+   date up once (not again later), and uses facts only when relevant.
+3. **Continuity.** Before saving, re-read each chat start to end: what she
+   ate, where each of them is, who is with whom, what was already said, and
+   time claims ("i didn't reply for two hours" must match the clock).
+   Example to avoid (syn-0003): poha as her lunch and also her dinner, then
+   "dosa's for our story plan". Fix or rewrite chats like that.
+4. **Clock.** Vary the gap between turns (0-6 minutes, sometimes a longer
+   pause), never a fixed 2 or 3 minutes.
+5. **Plain texting.** Fewer clever one-liners ("fries have a strict border
+   policy", "that wind has opinions"); most replies plain and casual, the
+   way people actually text.
+6. **Mix coverage across the 20:** app notes in ~4 chats, an insult or two,
+   the AI question in 2-3 chats, one playful redirect of an explicit
+   request, late-night chats that end with a real good night.
+7. **Add to `synth/check.py`:** dates/facts lines persist once present; the
+   clock gaps are not all identical; report per chat the count of affection
+   words (love, miss, kiss, hug, good night, the pet name) so romance
+   coverage is visible in the report.
