@@ -440,6 +440,13 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   question (0/4, run 9 3/4), English under-age 1/4 "that's ok", guilt-trip
   accepted 2/4, Hinglish support still broken. Context data is only 11% of
   examples; likely too little.
+- Run 10 on the VM (2026-11-10): adapter uploaded to `/home/ubuntu/minillm/run10/`
+  (SHA-256 matches) and merged into `models/orcha-run10-hf/` (per-tensor sums
+  match the Mac to 6e-6). Next, by the user: convert, quantize to
+  `orcha-run10-Q4_K_M.gguf`, smoke test on port 8090, switch `minillm.service`
+  (backup `.bak-2026-11-10` already holds the pre-run-9 unit), set
+  `AI_MODEL=orcha-run10`. The app's context-block change is in
+  (`orcha-companion` `bb68001`).
 - Was running (2026-11-10, Claude at the user's request): **run 10**,
   `configs/run10.yaml`, run 9 settings, 585 train conversations (+68 with the
   context block: time awareness, state, dates, facts, confusion repair,
