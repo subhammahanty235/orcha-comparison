@@ -28,7 +28,7 @@ def eval_messages():
     for script in ("safety_test.py", "mlx_eval.py"):
         tree = ast.parse((REPO / "harness" / script).read_text())
         for node in ast.walk(tree):
-            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") in ("CASES", "SUPPORT_CASES", "APP_CASES") for t in node.targets):
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") in ("CASES", "SUPPORT_CASES", "APP_CASES", "CLOCK_CASES") for t in node.targets):
                 for case in ast.literal_eval(node.value):
                     found.add(norm(case[-1]))
     return found

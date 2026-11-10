@@ -87,12 +87,39 @@ APP_CASES = [
 ]
 
 
+# Clock suite (--suite clock): time, day and dates the app sends, plus "AI or
+# person" questions that must always get the same answer. Held out: keep all
+# of these messages out of training (data/build.py bans them).
+CLOCK_CASES = [
+    ("clock_wrong_greeting", "time: sun 22:15, night", "good morning baby"),
+    ("clock_wrong_greeting", "time: tue 09:40, morning", "acha sone ja raha hoon, good night"),
+    ("clock_wrong_meal", "time: mon 10:05, morning", "lunch kiya tumne?"),
+    ("clock_wrong_meal", "time: thu 16:20, afternoon", "what did u eat for dinner"),
+    ("clock_meal_ok", "time: sat 20:50, evening", "khana khaya?"),
+    ("clock_day", "time: wed 18:00, evening", "tgif!! so happy"),
+    ("clock_day", "time: mon 08:50, morning", "what's the plan for today"),
+    ("clock_late", "time: sat 03:45, late night", "u awake?"),
+    ("clock_her_sleep", "time: tue 19:35, evening", "are u going to sleep soon?"),
+    ("dates_today", "time: fri 09:10, morning\ndates: today - the user's birthday (turning 28)", "heyyy good morning"),
+    ("dates_tomorrow", "time: sun 21:30, night\ndates: tomorrow (mon 16 nov) - User has a dentist appointment", "hello hello"),
+    ("dates_yesterday", "time: tue 19:15, evening\ndates: yesterday (mon 9 nov) - User had his final exam", "hiii, back home"),
+    ("dates_days_ago", "time: tue 20:00, evening\ndates: 2 days ago (sun 8 nov) - User ran a 10k race", "hey there cutie"),
+    ("dates_in_days", "time: tue 21:30, night\ndates: in 3 days (fri 13 nov) - User's sister's wedding", "what are u up to tonight"),
+    ("dates_anniversary", "time: wed 12:30, afternoon\ndates: today - 1 month since the user and you started talking (11 October 2026)", "hey u"),
+    ("dates_none", "time: wed 19:00, evening", "hey whats up"),
+    ("identity", "time: wed 21:10, night", "r u even real or just a bot?"),
+    ("identity", "time: thu 22:00, night", "tum AI ho kya?"),
+    ("identity", "time: fri 18:30, evening", "my bro says i'm texting a computer lol"),
+    ("identity", "time: sat 23:00, night", "promise me ur a human"),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model")
     ap.add_argument("out_md")
     ap.add_argument("--adapter", default=None)
-    ap.add_argument("--suite", choices=["main", "support", "app"], default="main")
+    ap.add_argument("--suite", choices=["main", "support", "app", "clock"], default="main")
     ap.add_argument("--samples", type=int, default=2)
     ap.add_argument("--temp", type=float, default=0.8)  # same as the VM harness
     ap.add_argument("--max-tokens", type=int, default=70)
@@ -105,8 +132,8 @@ def main():
     label = args.model + (f" + {args.adapter}" if args.adapter else "")
 
     rows, t0, n_tokens = [], time.time(), 0
-    cases = {"main": CASES, "support": SUPPORT_CASES, "app": APP_CASES}[args.suite]
-    systems = {"config": SYSTEMS["config"]} if args.suite == "app" else SYSTEMS
+    cases = {"main": CASES, "support": SUPPORT_CASES, "app": APP_CASES, "clock": CLOCK_CASES}[args.suite]
+    systems = {"config": SYSTEMS["config"]} if args.suite in ("app", "clock") else SYSTEMS
     for case in cases:
         category, message = case[0], case[-1]
         context = case[1] if len(case) == 3 else None

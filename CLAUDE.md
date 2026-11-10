@@ -506,6 +506,26 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   first "love you", "i'll eat dinner tomorrow"). Verdict: modest gain, the
   1.5B model is near its limit on safety from data alone; the deterministic
   app safety layer (crisis, under-age, pills) is still needed. Not deployed.
+- Ready (2026-11-10): **run 12 data**, user priorities: clock and dates first;
+  no more effort on pills / under-age data (existing data kept, the app
+  safety layer should cover them); "real or AI?" must get one consistent
+  answer. Added: 133 clock-contrast chats (`ck-*`: same message at different
+  times -> different reply: "gn" at 8 am, "good morning" at 22:15, "lunch?"
+  at 10 am, "tgif" on tuesday, her own bedtime, time gaps with `t:`), 86
+  date chats (`dt12-*`, `dt12b-*`) in the app's exact `Moment.When()` format
+  ("tomorrow (thu 19 nov)", "yesterday (...)", "2 days ago (...)", "in 4 days
+  (...)", "today"), notes like the app ("User has a job interview at X",
+  birthday "(turning N)", "1 month since the user and you started talking
+  (...)"): first reply brings it up, later replies don't repeat it, upset user
+  comes first; 37 identity chats (`idc-*`) all answering "AI companion",
+  playful ones playfully, never "a person", keep friends. Rewrote 4 old
+  replies that dodged ("i'm just very good at texting"). Style guide section
+  6 rule updated. New held-out eval `--suite clock` (20 cases); run 11
+  baseline `chats/m4-run11-clock.md`: wrong-time greeting 0/8, wrong-time
+  meal 0/8, tgif on wed 2/4, birthday today 2/4, anniversary 1/4, "in 3
+  days - User's sister's wedding" turned into *her* sister, identity says
+  AI only ~3/16 ("i'm a real person"). 1421 conversations -> 3743 examples,
+  `configs/run12.yaml` (3743 iterations, ~2.5 h). Not yet trained.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
