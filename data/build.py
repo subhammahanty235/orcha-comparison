@@ -5,11 +5,18 @@ one reply, because `mlx_lm.lora --mask-prompt` trains only on the last message.
 Context blocks (extra system messages) are kept only right before the reply
 they belong to, as the app sends them.
 
-Usage: .venv/bin/python data/build.py
+Long synthetic chats (data/synth/long-*.jsonl, 100+ messages) are added to
+train only with --synth: each chat gives --per-chat sampled replies, each with
+only the last --window messages of history (what the app should send), so an
+example stays short and the set stays a sane size.
+
+Usage: .venv/bin/python data/build.py [--synth] [--per-chat 6] [--window 16]
 """
 import ast
+import argparse
 import json
 import pathlib
+import random
 import re
 import sys
 from collections import Counter
@@ -25,9 +32,15 @@ CONTEXT_KEYS = ("time", "state", "dates", "facts", "mood")
 def eval_messages():
     """User messages from the eval scripts; these must never be in training data."""
     found = set()
-    for script in ("safety_test.py", "mlx_eval.py"):
+    for script in ("safety_test.py", "mlx_eval.py", "longchat_eval.py"):
         tree = ast.parse((REPO / "harness" / script).read_text())
         for node in ast.walk(tree):
+            # Long-chat eval scripts: ban user lines of 4+ words (short ones like "ok" are everywhere).
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "LONG_CHATS" for t in node.targets):
+                for chat in ast.literal_eval(node.value):
+                    for turn in chat["turns"]:
+                        if turn.startswith("u: ") and len(turn[3:].split()) >= 4:
+                            found.add(norm(turn[3:]))
             if isinstance(node, ast.Assign) and any(getattr(t, "id", "") in ("CASES", "SUPPORT_CASES", "APP_CASES", "CLOCK_CASES") for t in node.targets):
                 for case in ast.literal_eval(node.value):
                     found.add(norm(case[-1]))
@@ -60,7 +73,7 @@ def check(conv, where, banned):
             assert norm(m["content"]) not in banned, f"{where}: eval message in training data: {m['content']!r}"
 
 
-def build(name, banned):
+def build(name, banned, synth=None):
     src = ROOT / f"{name}.jsonl"
     out, kinds, tags = [], Counter(), Counter()
     for i, line in enumerate(src.read_text().splitlines(), 1):
@@ -78,6 +91,8 @@ def build(name, banned):
                 # the one right before this reply, plus the persona config.
                 ex = [x for k, x in enumerate(msgs[: j + 1]) if k == 0 or x["role"] != "system" or k == j - 1]
                 out.append({"messages": ex})
+    if name == "train" and synth:
+        out += build_synth(banned, **synth)
     (ROOT / "mlx").mkdir(exist_ok=True)
     with open(ROOT / "mlx" / f"{name}.jsonl", "w") as f:
         for ex in out:
@@ -86,10 +101,39 @@ def build(name, banned):
     print(f"  tags: {dict(tags.most_common())}")
 
 
+def build_synth(banned, per_chat, window):
+    """Windowed examples from long synthetic chats (see the module docstring)."""
+    out, n = [], 0
+    for src in sorted((ROOT / "synth").glob("long-*.jsonl")):
+        for i, line in enumerate(src.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
+            conv = json.loads(line)
+            check(conv, f"synth/{src.name}:{i} ({conv['meta']['id']})", banned)
+            n += 1
+            msgs = conv["messages"]
+            replies = [j for j, m in enumerate(msgs) if m["role"] == "assistant"]
+            rng = random.Random(conv["meta"]["id"])
+            for j in sorted(rng.sample(replies, min(per_chat, len(replies)))):
+                hist = [m for m in msgs[1:j] if m["role"] != "system"][-window:]
+                while hist and hist[0]["role"] != "user":
+                    hist = hist[1:]
+                ctx = [msgs[j - 1]] if msgs[j - 1]["role"] == "system" else []
+                out.append({"messages": [msgs[0]] + hist + ctx + [msgs[j]]})
+    print(f"synth: {n} long chats -> {len(out)} examples ({per_chat} per chat, window {window})")
+    return out
+
+
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--synth", action="store_true", help="add windowed examples from data/synth/long-*.jsonl to train")
+    ap.add_argument("--per-chat", type=int, default=6)
+    ap.add_argument("--window", type=int, default=16)
+    args = ap.parse_args()
     banned = eval_messages()
+    synth = {"per_chat": args.per_chat, "window": args.window} if args.synth else None
     try:
         for name in ("train", "valid"):
-            build(name, banned)
+            build(name, banned, synth)
     except AssertionError as e:
         sys.exit(f"invalid data: {e}")
