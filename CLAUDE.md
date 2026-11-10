@@ -576,6 +576,15 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   say he hates coffee; Priya the sister treated as the interviewer; "i'm a
   human being"). The gate must include reading the transcripts (or an LLM
   judge), not only the counters.
+- Decided (2026-11-11, user): **Claude owns the quality of the synthetic
+  data** and fixes what Codex gets wrong. Claude never edits Codex's files;
+  fixes live in `data/synth/claude/` (`patches.jsonl`: id, message index,
+  old text, new text, applied only if the old text still matches;
+  `rejected.txt`: ids skipped), applied by `data/build.py --synth`.
+  `synth/claude_review.py` flags meta talk ("our story", "text-hug"), advice
+  share, low warmth in romantic chats, formula endings, weak Hinglish, banned
+  identity lines and stale patches. First review (14 chats, before Note 1):
+  warmth 4-19% in all romantic chats, Hinglish chats 25-58% Hindi.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
