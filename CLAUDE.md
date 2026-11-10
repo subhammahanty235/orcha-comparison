@@ -546,6 +546,19 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   rules. Long Hinglish chats remain weak (not targeted yet).
   1494 conversations -> 3847 examples, `configs/run12.yaml` (3847
   iterations, ~2.6 h). Not yet trained.
+- Finding (2026-11-11): **local evals do not measure what the app does.**
+  Training conversations: median 4 messages, 90% <= 10, 9 of 1494 have 20+.
+  The app sends ~40-60 messages of history (budget ~1900 tokens). Local
+  suites are single-turn. Free-running replay of the user's real Molly chat
+  (scratchpad `window_test.py`, model's own replies as history): run 11 is
+  incoherent in both full history and last-12 history ("very romantic, very
+  loud, very true" x8, "i'm feeling like i'm going to die tonight", "thai
+  food" fixation); a 12-message window cuts phrase reuse (8/37 -> 1/37 on
+  one seed) but does not fix quality. Small hand-written batches per run give
+  marginal gains. Proposed to the user: stop the small-batch retrain loop;
+  (1) a long-chat eval as the deploy gate, (2) a large synthetic set of long
+  conversations (15-40 messages) written by a strong teacher model from the
+  style guide, filtered automatically, (3) app history window ~16 messages.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
