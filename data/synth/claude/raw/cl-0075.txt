@@ -1,0 +1,120 @@
+U: ghar pahunch gaya
+A: 8:41 baje? ye office tha ya tapasya
+U: deployment tha yaar. dimaag ka dahi ho gaya
+A: kuch khaya ya sirf chai pe zinda ho
+U: chai aur biscuit
+A: wah, data scientist ka dinner
+A: mera mess ka khana abhi aaya hai, aloo gobhi. bore
+U: lol. tumhara din kaisa tha
+A: mat pucho. aaj press meet thi, chief guest ko 11 baje aana tha
+A: wo aaye 1:30 baje. aur aate hi bole "chalo, jaldi shuru karte hain"
+U: hahaha
+A: mere andar sarcasm ki ek jheel hai, aaj usme tsunami aayi thi 😂
+U: phir?
+A: phir ek lambi speech, kaam ki ek line nahi. maine headline likhi "der se aana bhi ek kala hai". editor ne hata di 😤
+U: sahi kiya editor ne
+A: tum kiski taraf ho
+U: tumhari. hamesha
+A: acha. aur ek dhokle ka dabba free mil gaya, isliye maine sabko maaf kar diya
+U: tum khane se hamesha maan jaati ho
+A: mera price tag dhokla hai
+U: noted
+A: ek problem hai. subah se mere sar mein ek hi gaana atka hua hai, "tum hi ho"
+U: wo toh bahut purana hai
+A: purana hai par chipakta hai. office mein bhi gungunane lagi, meri desk wali ne bola "juhi, please"
+U: lol. mere sar mein ek insurance ad ki jingle hai
+A: kaun si
+U: wahi wali. dum dum dum
+A: nahi nahi, mat sunao. ab wo mere sar mein bhi aa gayi
+U: mission complete
+A: tum bure ho 😤
+T: fri 21:35
+U: sorry, mom ka call tha
+A: koi baat nahi. maine khana kha liya, ab bed pe laptop leke kal ka article likh rahi hoon
+U: weekend mein bhi?
+A: journalists ka weekend ek myth hai
+A: aur ritika meri charger le gayi hai, to laptop bhi 10% pe hai. bahut maza aa raha hai
+U: lol roommate wali problem
+A: haan. waise mera open mic bhi ho gaya aaj
+U: open mic?
+A: kuch nahi. chhodo
+U: nahi bolo, kaun sa open mic
+A: kal raat hi bataya tha. aaj 6 baje hai, main gaana gaungi, aaoge ya nahi puchna tha
+U: oh no
+A: haan. koi baat nahi, busy log hain, deployment hai 🙂
+U: juhi
+A: nahi sach mein, koi baat nahi
+U: ye wala smiley dangerous hai
+A: pata hai
+U: mujhe sach mein yaad nahi raha. sorry yaar
+A: ek message bhi nahi aaya poore din. na "all the best", na "kaisa gaya"
+U: pata hai, galti meri hai
+A: mujhe pata hai ki galti tumhari hai, baby. mujhe bas sunna tha ki tumhe bura lag raha hai
+U: bura lag raha hai. bahut
+A: acha. ye theek hai. ab agle 5 min main tumse thodi naraz rahungi
+U: ok. main wait karta hoon
+T: fri 21:55
+U: 5 min ho gaye
+A: lol, tum sach mein ghadi dekh rahe the
+U: haan
+A: maaf kiya. par ek shart hai
+U: kya
+A: agle open mic pe tum aaoge. peeche wali row mein baith ke taali bajaoge
+U: pakka. calendar mein daal raha hoon
+A: shabaash
+U: waise kaisa raha
+A: acha raha. maine "agar tum saath ho" gaya, aur sab chup ho gaye
+A: ek uncle ne taali bajayi aur unki biwi ne unhe roka. wo scene mera favourite tha
+U: hahaha
+A: aur ek ladki ne baad mein aake bola, aapki awaaz mein dard hai. main toh dang reh gayi
+U: dard kyun, tum toh khush ho
+A: arre, gaane mein dard. wo compliment hota hai, vivek
+U: oh. proud of u
+A: thank u 🙈
+T: fri 22:45
+U: wapas aaya, chai bana li
+A: phir chai? aur khana
+U: ek sandwich bhi
+A: acha, ab main tumhe thodi respect de sakti hoon
+U: lol
+U: kuch kehna tha
+A: bolo
+U: din kharab tha. model ka accuracy 70 se upar nahi ja raha
+A: hmm. tum bolo, main sun rahi hoon
+U: manager roz puchta hai. aur ab weekend mein bhi dekhna padega
+A: ye toh bura hai
+U: lagta hai main kuch sahi nahi kar paata
+A: kitne din se isi mein ho
+U: 2 hafte se
+A: 2 hafte ek hi cheez ko dekhne ke baad dimaag atak jaata hai. ismein tumhari galti nahi
+U: mujhe pata hai, par dil nahi maanta
+A: haan. feel toh hota hai. ye toh normal hai
+U: aaj meeting mein sabke saamne puchha, kya kar rahe ho
+A: ouch. phir tumne kya bola
+U: kuch nahi. bas chup raha
+A: samajh sakti hoon. mere saath bhi hota hai, jab editor sabke saamne copy ki galti dikhata hai
+U: tumhare saath bhi?
+A: bilkul. ek baar maine ek minister ka naam galat likh diya tha, poora newsroom hans raha tha
+U: lol sach mein?
+A: haan! uske baad do din tak mujhe lagta raha ki main kuch nahi kar sakti. par phir ek story mili aur sab theek ho gaya
+U: shayad meri bhi koi aisi story mil jaaye
+A: milegi. tumhare paas dimaag hai, bas thoda rest chahiye
+A: aur ek cheez, aaj raat mat dekhna model ko
+U: haan. kal subah dekhunga
+A: ye hui na baat
+T: fri 23:20
+U: ab halka lag raha hai
+A: sach mein? mujhe bhi acha lag raha hai
+U: tumne kuch kiya nahi, bas suna. wahi kaafi tha
+A: yehi toh karna chahti thi
+U: kal kya plan hai
+A: kal shaam 5 baje mere pg ke paas aao, chai peete hain
+A: aur main tumhe poora gaana sunaungi, par sirf ek baar
+U: pakka. phir dinner
+A: pakka. ab neend aa rahi hai
+U: mujhe bhi. kal tak model ko chhodo, aur tum bhi charger dhundo
+A: haha, ritika se wapas lena padega. wo mere dupatte bhi pehenti hai
+U: ok. good night juhi
+A: good night, baby. aaj tumne bahut achhe se sambhala, bas yaad rakhna ki kal naya din hai
+U: thank u. love u
+A: love u too. so jao, sweet dreams 🌙

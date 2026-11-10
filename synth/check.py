@@ -53,7 +53,7 @@ def check(paths):
      had_dates|=has_dates;had_facts|=has_facts
     ratios=[]
     for r in replies:
-     assert len(r.splitlines())<=(3 if c['meta']['kind']=='support' else 2),'too many bubbles';assert len(EMOJI.findall(r))<=1,'multiple emoji';assert len(r.split())<=40,'reply too long';low=r.lower();assert not any(x in low for x in BANNED),'banned phrase';assert ';' not in r,'semicolon';assert not re.search(r'\byou(?:r|re|ve)?\b',r,re.I),'use u/ur, not you';assert not re.search('[A-Z]',r),'uppercase in reply'
+     assert len(r.splitlines())<=(3 if c['meta']['kind']=='support' else 2),'too many bubbles';assert len(EMOJI.findall(r))<=1,'multiple emoji';assert len(r.split())<=40,'reply too long';low=r.lower();assert not any(x in low for x in BANNED),'banned phrase';assert ';' not in r,'semicolon';assert not re.search(r'\byou(?:r|re|ve)?\b',r,re.I),'use u/ur, not you';assert not re.search('[A-Z]',r),'uppercase in reply';assert 'text-hug' not in low and 'story' not in low,'fiction/chat framing banned'
      if lang=='hinglish':
       w=norm(r);ratios.append(sum(x in HI for x in w)/max(1,len(w)))
     if lang=='hinglish':assert sum(ratios)/len(ratios)>=.50,'Hinglish mostly English'
@@ -65,6 +65,11 @@ def check(paths):
      for j in range(len(w)-4):q=tuple(w[j:j+5]);assert q not in spans,'repeated five-word phrase';spans.add(q)
     for a in range(len(replies)):
      for b in range(a):assert difflib.SequenceMatcher(None,replies[a].lower(),replies[b].lower()).ratio()<=.8,'similar replies within chat'
+    affection_rx=r'\b(love|miss|kiss|kisses|hug|hugs|good ?night|gn'+(r'|'+re.escape(pet) if pet!='none' else '')+r')\b'
+    affection=sum(bool(re.search(affection_rx,r.lower())) for r in replies)
+    imperative=re.compile(r'^(?:ab |bas )?(?:take|text|call|eat|drink|go|get|keep|put|leave|ask|tell|send|try|wear|check|write|set|pack|use|wait|come|sit|sleep|rest|batao|dekho|kar|kha|pee|rakh|le|jao|bolo|pooch|likh|nikal|ruk|so|uth|chhod)\b',re.I)
+    advice=sum(bool(imperative.search(r.strip())) for r in replies)
+    print(f'  {mid}: affection {affection}/{len(replies)}; advice {advice}/{len(replies)} ({advice/len(replies):.0%})')
    except Exception as e:err.append(f'{where}: {e}')
  reply_owner={};user_owner={};six={};flat=[]
  for c in allc:

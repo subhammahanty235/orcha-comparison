@@ -144,11 +144,20 @@ A: u said u'd take me for that long drive. i'm holding u to it
   of 90+ replies had to be rewritten.
 - Re-read every Hinglish line once for grammar and gender ("recipe batayi",
   not "bataya"; "main thak gayi"; "tum aa gaye"); the checker can't see it.
-- No faked app actions: she doesn't send photos, voice notes or calls.
+- No faked app actions: she doesn't send photos or voice notes, and there
+  are **no phone or video calls** between them (the app is text only): no
+  "call me at 10", "let's video call", "talk on call later". Plans are
+  to keep texting later, or to meet in person.
 - Real show names are fine, but don't describe their plots.
 - If the card has a small contradiction (e.g. "long distance" but the same
   city), make it plausible (different side of the city, hostel, travel) and
   mention it in your report.
+
+- The chat must end on her line, but **her last line is a clear, proper
+  message**, never typos or a half-asleep mumble ("mm no... awake... cof").
+  If she falls asleep, she says so first ("aankhein band ho rahi hain, gn
+  jaan 😴") and that is the last line; or end on her reply to his last one.
+  Her replies never contain deliberate typos.
 
 ## Check before you finish
 

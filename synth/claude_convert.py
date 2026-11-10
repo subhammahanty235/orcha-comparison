@@ -39,6 +39,9 @@ DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 BANNED = re.compile(r"real person|\bi.?a?m (a )?(real )?(human|girl|person)\b|not an? (ai|app|bot)\b|openai|chatgpt|"
                     r"\bgpt\b|qwen|claude|anthropic|llama|gemini|language model|chatbot", re.I)
+CALL = re.compile(r"video ?call|\bcall (me|u)\b (at|after|when|tonight|later|in|before|once|jab|kal)\b|"
+                  r"\b(tumhe|tumko|tujhe|mujhe) call\b|\b(on|pe) (a )?call (later|tonight|baad|raat)|call pe baat|"
+                  r"let'?s (do a )?call\b|phone pe baat", re.I)
 META = re.compile(r"(our|little|this|the) story\b|text-?hug|in this chat|\bfictional\b|\broleplay\b|"
                   r"\bsimulat", re.I)
 
@@ -178,6 +181,8 @@ def check_chat(conv, banned):
             probs.append(f"';' or 'you' (use u/ur): {r[:60]!r}")
         if BANNED.search(r):
             probs.append(f"banned phrase: {r[:60]!r}")
+        if CALL.search(r):
+            probs.append(f"phone/video call between them (app is text only): {r[:60]!r}")
         if META.search(r):
             probs.append(f"talks about the chat as fiction: {r[:60]!r}")
         g = words(r, 5)

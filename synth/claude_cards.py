@@ -150,6 +150,8 @@ def card(i, rng, bad_names):
     facts = None
     if rng.random() < 0.4:
         facts = [f.format(**fill) for f in rng.sample(FACTS, rng.choice([2, 3]))]
+        if "User lives in a pg" in facts and "User lives with his parents" in facts:
+            facts.remove("User lives in a pg")
     kind = "support" if any("low or stressed" in s for s in specials) else "style"
     return {
         "id": f"cl-{i:04d}",
