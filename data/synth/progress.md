@@ -10,9 +10,11 @@
 - Phase: pilot in progress; 0/20 chats currently count as Note 1-reviewed. No pilot report yet.
 - Generation mode: in-session authoring (no `OPENAI_API_KEY` is available). No API usage/cost incurred.
 - Full run: not started. Section 9 authorizes continuing after the pilot in batches of 20, re-reading section 10 before each batch. Log each completed batch and stop at any section 9 condition.
+- Stop condition before further generation: current OpenAI Terms of Use prohibit using Output to develop models that compete with OpenAI. This project describes the target as a model for a dating-style companion app, which may be an alternative companion service. The newer Usage Policy states the restriction explicitly and takes effect 2026-11-20; current Terms already include the competing-model restriction. No further OpenAI-generated training examples, rewrites, or selection/validation for training were prepared in this session. Resolve applicability through the appropriate agreement or use a permitted non-OpenAI data source before resuming.
 
 ## Batch log
 
 | Batch | Chats passing | Distinct-reply ratio | Affection/advice | Notes |
 |---|---:|---:|---|---|
 | Resume audit | 14/14 mechanical | 1.0000 | Counts printed by checker | All existing chats need Note 1 review; romantic chats require rewrite. |
+| Compliance review | 14 existing only | 1.0000 | No new material prepared | Stopped before rewriting or generating training examples; see stop condition above. |
