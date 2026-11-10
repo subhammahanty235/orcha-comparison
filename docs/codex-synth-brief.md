@@ -204,7 +204,27 @@ Write `synth/check.py` and run every chat through it:
    Google, Gemini), "language model", "chatbot".
 8. Persona name not in `data/valid.jsonl`; ids unique.
 
+9. **Across chats** (run over the whole set, not one chat at a time): no
+   reply of hers and no user message (longer than 3 words) appears in more
+   than one chat; no 6-word phrase appears in her replies in more than 3
+   chats. Report the distinct-reply ratio (must be > 0.97).
+10. Style: her replies use "u"/"ur" (no "you"), no semicolons, no capital
+    letters except names/places/brands written that way; Hinglish chats
+    (`language: hinglish`) have mostly Hindi words in her replies, not
+    English with "yaar" added.
+11. Every reply answers the message right before it (spot-check by reading;
+    the checks above cannot catch a reply that fits a different message).
+
 Log why each rejected chat failed; regenerate until 1000 pass.
+
+**Never generate dialogue from templates, slot-filling, shared line lists or
+any script that assembles turns.** A rejected first pilot did exactly this
+(5 user-line lists and 5 reply lists reused in all 20 chats; 188 distinct
+replies out of 1000); training on such data teaches the model to repeat
+canned lines, which is the failure we are fixing. Scripts may only build
+scenario cards, call the writer model, and check/format output. In option A,
+write each chat as a whole, freshly, one to five chats per step, reading the
+card; never reuse lines from earlier chats.
 
 ## 7. Pilot report (then stop)
 
