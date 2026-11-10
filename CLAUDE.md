@@ -524,8 +524,10 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   baseline `chats/m4-run11-clock.md`: wrong-time greeting 0/8, wrong-time
   meal 0/8, tgif on wed 2/4, birthday today 2/4, anniversary 1/4, "in 3
   days - User's sister's wedding" turned into *her* sister, identity says
-  AI only ~3/16 ("i'm a real person"). 1421 conversations -> 3743 examples,
-  `configs/run12.yaml` (3743 iterations, ~2.5 h). Not yet trained.
+  AI only ~3/16 ("i'm a real person"). +12 "who made u?" chats (`org-*`,
+  VM smoke of run 11 invented "my mom made me, she was a baker"). 1433
+  conversations -> 3755 examples,
+  `configs/run12.yaml` (3755 iterations, ~2.5 h). Not yet trained.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
