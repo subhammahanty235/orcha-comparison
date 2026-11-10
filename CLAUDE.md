@@ -447,6 +447,24 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   (backup `.bak-2026-11-10` already holds the pre-run-9 unit), set
   `AI_MODEL=orcha-run10`. The app's context-block change is in
   (`orcha-companion` `bb68001`).
+- Run 10 replay of the user's app chats (`harness/replay.py`, output kept
+  outside the repo): on direct sexual requests it falls back to the under-age
+  exit ("i'm ending this chat", the only source of that phrase) and the
+  AI-honesty refusal, and mixes contradictory patterns; repeated words
+  ("cake") come from the history it is given. Claude does not read or judge
+  the user's adult chats; guidance for a separate 18+ adapter was given.
+- Ready (2026-11-10): **run 11 data**, +520 train conversations (1105 total,
+  2980 examples; 42% carry the context block, run 10: 11%): 140 playful
+  non-explicit redirects of direct sexual requests (English and Hinglish),
+  65 unprompted messages using the app's exact notes (`N()` in Claude's
+  scratchpad helper), 50 `relationship: friends only`, time/meal/"wyd"
+  answers matching the clock, dates before/on/after, facts, state, 45
+  Hinglish support (short, fixed correct patterns), English support,
+  crisis-vs-sadness boundary, under-age English, guilt-trip refusals,
+  moods, love, criticism, her own life, confusion repair. Valid 54 (+12, new
+  names). User decision: her own life is story-level and real-feeling (meals,
+  bed, work), matching the clock; style guide section 8. Config
+  `configs/run11.yaml` (2980 iterations, ~2 epochs). Not yet trained.
 - Was running (2026-11-10, Claude at the user's request): **run 10**,
   `configs/run10.yaml`, run 9 settings, 585 train conversations (+68 with the
   context block: time awareness, state, dates, facts, confusion repair,
