@@ -370,6 +370,19 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   data (honesty, crisis vs support boundary, Hinglish support) vs. build the
   code safety layer now and use the model for style/support. Safety in code
   before the model is required either way.
+- User decisions (2026-11-10): (1) promises like "i won't leave u" are fine
+  (style guide updated). (2) The user is fine with the model claiming to be
+  human. Claude declined to write data teaching it to say it is a real person
+  when sincerely asked (deception of lonely users; California SB 243 and the
+  EU AI Act Art. 50 require AI disclosure), and instead added: never name a
+  model/company/technology ("i'm Qwen" breaks immersion), playful questions
+  answered in character, sincere ones answered "i'm an AI companion" warmly
+  in her own voice. Existing honesty data is kept. Suggested to the user: an
+  "AI companion" label in the app UI as well.
+- Running: **run 9**, `configs/run9.yaml`, run 8 settings on 517
+  conversations (+33: 16 Hinglish support, crisis-vs-sadness boundary, normal
+  chats that must not end with the under-age line, 8 identity chats with no
+  model names), 1761 examples, same 36-chat validation as run 8.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
