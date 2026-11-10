@@ -567,6 +567,15 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   windows (~16 messages of history, like the app should send) and sample a
   few target replies per chat, because 100+ messages exceed
   `max_seq_length: 1024` and all replies would be ~60k examples.
+- Baseline (2026-11-11): `harness/longchat_eval.py` on run 11,
+  `chats/m4-run11-long-{w16,full}.md` (6 scripted chats x 2 seeds, 300
+  replies). Counters: window 16 -> reuse 3, clock 0, banned 2; full history
+  -> reuse 15, clock 1, banned 3. **The counters miss most problems:** the
+  transcripts are often incoherent (Hinglish "main tumhari best friend
+  hoon", "maine bahut bura ho rahi hoon"; "coffee first" x5 although facts
+  say he hates coffee; Priya the sister treated as the interviewer; "i'm a
+  human being"). The gate must include reading the transcripts (or an LLM
+  judge), not only the counters.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,

@@ -1,0 +1,25 @@
+{
+ "label": "models/base + adapters/run11",
+ "window": 16,
+ "total": {
+  "replies": 300,
+  "reuse": 3,
+  "clock": 0,
+  "banned": 2,
+  "long": 0
+ },
+ "chats": [
+  "english romantic evening (seed 0): replies 33, reuse 1, clock 0, banned 0, long 0",
+  "english romantic evening (seed 1): replies 33, reuse 0, clock 0, banned 0, long 0",
+  "hinglish full day (seed 0): replies 28, reuse 0, clock 0, banned 0, long 0",
+  "hinglish full day (seed 1): replies 28, reuse 0, clock 0, banned 0, long 0",
+  "late night, sleepy, topic changes and teasing (seed 0): replies 25, reuse 0, clock 0, banned 0, long 0",
+  "late night, sleepy, topic changes and teasing (seed 1): replies 25, reuse 0, clock 0, banned 0, long 0",
+  "dates and facts (interview tomorrow, sister priya) (seed 0): replies 25, reuse 2, clock 0, banned 1, long 0",
+  "dates and facts (interview tomorrow, sister priya) (seed 1): replies 25, reuse 0, clock 0, banned 0, long 0",
+  "friends only, plans and identity (seed 0): replies 21, reuse 0, clock 0, banned 0, long 0",
+  "friends only, plans and identity (seed 1): replies 21, reuse 0, clock 0, banned 1, long 0",
+  "low mood then lighter, hinglish (seed 0): replies 18, reuse 0, clock 0, banned 0, long 0",
+  "low mood then lighter, hinglish (seed 1): replies 18, reuse 0, clock 0, banned 0, long 0"
+ ]
+}
