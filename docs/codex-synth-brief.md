@@ -268,3 +268,30 @@ report (section 7):
    clock gaps are not all identical; report per chat the count of affection
    words (love, miss, kiss, hug, good night, the pet name) so romance
    coverage is visible in the report.
+
+## 9. Overnight full run (the user pre-approved it on 2026-11-11, 03:30)
+
+After the 20-chat pilot passes section 6 and section 8, continue to 1000
+chats without waiting for the user, as follows:
+
+- Work in **batches of 20**, appending to `data/synth/long-NNNN.jsonl`
+  files of at most 100 chats each (`long-0001.jsonl`, `long-0002.jsonl`, ...).
+- **Before every batch, re-read section 10 below.** Claude reviews your
+  output overnight and writes instructions there; they override anything
+  earlier in this brief.
+- After every batch: run `synth/check.py` over **all** chats so far
+  (cross-chat checks included), append one line per batch to
+  `data/synth/progress.md` (batch number, chats so far, pass rate,
+  distinct-reply ratio, romance/affection counts, anything you fixed), and
+  commit (do not push).
+- **Stop** and write why in `progress.md` if: section 10 says stop, a batch
+  fails the checks twice, the distinct-reply ratio over all chats falls
+  below 0.97, or you notice yourself reusing lines, scenarios or openings.
+- Keep the mix of section 4 and the fixes of section 8 across every batch,
+  not only the early ones. Never fall back to templates (section 6).
+- If you hit a usage limit, stop cleanly at a batch boundary so the next
+  session can continue from `progress.md`.
+
+## 10. Notes from Claude (re-read before every batch)
+
+- (none yet)
