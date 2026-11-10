@@ -585,6 +585,22 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   share, low warmth in romantic chats, formula endings, weak Hinglish, banned
   identity lines and stale patches. First review (14 chats, before Note 1):
   warmth 4-19% in all romantic chats, Hinglish chats 25-58% Hindi.
+- In progress (2026-11-11): **Claude-written long-chat set (target 500)**,
+  user decision: Claude-generated data via Claude Code subagents (the user
+  judged the provider-terms question; Codex stopped on OpenAI's terms and its
+  14 chats are in `data/synth/claude/rejected.txt`). Pipeline: 500 cards
+  (`synth/claude_cards.py` -> `data/synth/claude/cards.jsonl`), writer agents
+  (Sonnet; Opus for review) follow `docs/synth-writer-brief.md` and write
+  `data/synth/claude/raw/cl-NNNN.txt`, `synth/claude_convert.py --check` /
+  `--build` (-> `data/synth/long-claude.jsonl`) adds context blocks and app
+  notes (from background.go) and checks format, calls, fiction talk,
+  repeats in and across chats. Pilot 20 (10 Sonnet, 10 Opus) all good,
+  Sonnet chosen. Round 1 (cl-0021..0080) written; review pass (8 Opus
+  reviewers, cl-0001..0080: continuity, Hinglish, no calls, clean endings)
+  and round 2 writers (cl-0081..0140) running. **To resume:** check which
+  raw files exist, run `claude_convert.py` over all, review what is new,
+  then continue with the next 60 cards in 12 Sonnet writers of 5, followed
+  by an Opus review pass per round.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
