@@ -410,6 +410,29 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   `minillm.service` at `orcha-run9-Q4_K_M.gguf` (unit backup first).
   Gotcha: the user's phone hotspot cuts any SSH upload after ~2 s (~70 KB);
   downloads work. Resume uploads in 64 KB chunks or use Wi-Fi.
+- Done (2026-11-10): the user converted, quantized and smoke-tested run 9 on
+  the VM (`models/orcha-run9-Q4_K_M.gguf`, 1-6 s per reply) and tested it in
+  the companion app (`AI_MODEL=orcha-run9`, compact prompt, temp 0.5). App
+  test findings: answered "had lunch?" at 15:23 with "had dinner" (the app
+  sent no time), made up a story when asked to explain, invented past events
+  under criticism, "do you love me?" -> "love is a big word" (0 such chats in
+  training), odd answers about her own life, missed a flirty hint, pet name
+  in 5/13 replies. The user's real test lines are kept out of training so
+  they stay a fair re-test (`go run ./cmd/chatdump` in
+  `orcha-companion/backend` prints the chats).
+- Decided (2026-11-10): the app's per-turn context block is a system message
+  **after** the newest user message (where all training `mood:` hints are),
+  with a new `time:` line first; format in style guide section 1. The app
+  change is done by the user in a separate session. `data/build.py` accepts
+  `time/state/dates/facts/mood` lines and keeps only the block before the
+  trained reply.
+- Running (2026-11-10, Claude at the user's request): **run 10**,
+  `configs/run10.yaml`, run 9 settings, 585 train conversations (+68 with the
+  context block: time awareness, state, dates, facts, confusion repair,
+  criticism, "do u love me", her own life, playful non-explicit flirting;
+  225 examples carry a context block) -> 1964 examples, 1964 iterations.
+  Valid 42 conversations (+6 context chats), so val loss is not comparable
+  with run 9.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,

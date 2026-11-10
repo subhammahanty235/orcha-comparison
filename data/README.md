@@ -32,8 +32,11 @@ One conversation per line (JSONL). Each line is an object with `messages` and
 Rules:
 
 - `messages[0]` is the persona config (see style guide section 1).
-- Optional mood hints are extra `system` messages placed right before an
-  assistant reply, as the app will insert them.
+- Optional context blocks (`time:`, `state:`, `dates:`, `facts:`, `mood:`
+  lines; style guide section 1) are extra `system` messages placed right
+  before an assistant reply, as the app inserts them. `build.py` keeps only
+  the one before the reply each example trains on, because the app never
+  stores them in history.
 - `user` and `assistant` alternate otherwise. The last message is always
   `assistant`.
 - Bubbles inside one assistant message are separated by `\n`.

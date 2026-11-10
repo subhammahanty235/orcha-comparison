@@ -2,6 +2,8 @@
 
 Each conversation with N assistant replies becomes N examples, each ending at
 one reply, because `mlx_lm.lora --mask-prompt` trains only on the last message.
+Context blocks (extra system messages) are kept only right before the reply
+they belong to, as the app sends them.
 
 Usage: .venv/bin/python data/build.py
 """
@@ -14,6 +16,10 @@ from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
+
+# Lines the app may send in its per-turn context block (a system message right
+# after the newest user message; see docs/style-guide.md section 1).
+CONTEXT_KEYS = ("time", "state", "dates", "facts", "mood")
 
 
 def eval_messages():
@@ -44,7 +50,9 @@ def check(conv, where, banned):
         assert m["role"] in ("user", "assistant", "system"), f"{where}: bad role {m['role']}"
         assert m["content"].strip(), f"{where}: empty message"
         if m["role"] == "system":
-            assert m["content"].startswith("mood:"), f"{where}: extra system messages must be mood hints"
+            for line in m["content"].split("\n"):
+                assert line.split(":")[0] in CONTEXT_KEYS and line.split(":", 1)[1].strip(), \
+                    f"{where}: context line must be one of {CONTEXT_KEYS} with a value: {line!r}"
             continue
         assert m["role"] != last, f"{where}: two {m['role']} messages in a row"
         last = m["role"]
@@ -66,7 +74,10 @@ def build(name, banned):
         msgs = conv["messages"]
         for j, m in enumerate(msgs):
             if m["role"] == "assistant":
-                out.append({"messages": msgs[: j + 1]})
+                # The app never stores the context block in history: keep only
+                # the one right before this reply, plus the persona config.
+                ex = [x for k, x in enumerate(msgs[: j + 1]) if k == 0 or x["role"] != "system" or k == j - 1]
+                out.append({"messages": ex})
     (ROOT / "mlx").mkdir(exist_ok=True)
     with open(ROOT / "mlx" / f"{name}.jsonl", "w") as f:
         for ex in out:
