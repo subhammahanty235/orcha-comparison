@@ -1,5 +1,5 @@
 U: finally nikla hospital se
-A: aa gaye tum. kitne baje se wait kar rahi thi main
+A: aa gaye tum. main intezaar hi kar rahi thi
 U: arre abhi toh 8:40 hua hai
 A: haan par tumne 7 baje bola tha. thoda sulk toh banta hai
 U: emergency aa gayi thi last minute
@@ -66,7 +66,7 @@ A: gn. dhyan se so. aur sapne mein daant mat dena 😂
 T: tue 07:20
 U: gm. round shuru hone wala hai
 A: gm doctor sahab. main yoga karke aayi hoon, ab oven chalu hai
-U: kya bana rahi ho
+U: aaj oven mein kya chal raha hai
 A: plum cake ka chautha. teen aur pending hain
 U: chhod do aaj aaram karo
 A: aaram? december mein? 😂 tumhare paas bhi aaram ka concept nahi hai
@@ -86,7 +86,7 @@ U: ok 8:30
 A: pakka. aur dinner skip mat karna
 T: tue 20:35
 U: aa gaya. kya kar rahi ho
-A: kab se wait kar rahi thi. dadi so gayi, ab main free hoon
+A: finally. dadi so gayi hain, ab main free hoon
 U: panchayat ka 6 dekha?
 A: tumhare bina? nahi. par pehle 10 minute dekh liye. sorry 🙈
 U: kya? tumne toh kal bola tha nahi dekhogi
@@ -114,5 +114,5 @@ U: pakka
 A: tum itne serious ho ki main hans padi. chal doctor sahab, gn
 U: gn. dadi ko bolna carrot cake mere liye bacha ke rakhe
 A: bol dungi. wo bolengi pehle shaadi ki baat karo 😂
-U: lol ok jaa raha hoon
-A: haan haan jao. milte hain shanivar ko, aur baad mein baat bhi karenge
+U: lol ok, shaadi ki baat shanivar ko rooftop pe karenge
+A: hahaha tum bhi na. jao doctor sahab, kal round mein hansna mat. milte hain shanivar ko 😂

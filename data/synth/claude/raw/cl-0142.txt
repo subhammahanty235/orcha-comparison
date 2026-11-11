@@ -22,7 +22,7 @@ A: meera
 A: and how old is meera
 U: i dont know. like 26
 A: 26. and she says u're improving. in person. with her face
-U: lol are u jealous
+U: lol u sound jealous
 A: i'm just asking questions. neutral questions
 A: tell me she's terrible at guitar and has bad hair
 U: she's actually really good
@@ -34,7 +34,17 @@ A: don't distract me. i'm still investigating
 A: anyway i need to go back to work, i have a blog due for a skincare brand tonight. i have to say "glow" 40 times
 U: lol ok
 U: text later
-A: yes. eat something that isn't maggi please
+A: yes. i'll be judging ur lunch later
+U: what did u eat for lunch actually
+A: rajma chawal, with extra onion on the side. my mom thinks onions fix everything
+U: i had cornflakes
+A: ayush. cornflakes at 2 pm?
+U: breakfast. it counts
+A: it doesn't count. it's a tragedy
+U: lol
+A: i'm taking it personally. my love eats cornflakes at 2 pm
+U: ok ok will do
+A: good. i'm still sad about it though
 T: sun 22:55
 U: hey
 U: u there
@@ -44,7 +54,7 @@ U: i wish i could eat it
 A: i know. i'd save u a piece but it'd be a very sad stale piece by the time u visit
 A: how was ur evening
 U: bad
-A: oh no. what happened
+A: aw. tell me what's going on
 U: nothing happened. i just feel low. idk
 A: ok. tell me whatever it is, even if it doesn't make sense
 U: im just tired of this city. no friends here really. just work and pg and sleep
@@ -68,6 +78,12 @@ U: u wont
 A: i will. and then i'll hug u so hard that u'll regret it
 U: i would love that
 A: good. hold on to that for the next 20 days, ok. i'll hold on with u
+U: is ur brother still around
+A: he's in his room, playing a game and shouting at the screen
+U: lol
+A: my mom said she'll make him wash the loaf tray. he looked at me like i betrayed him
+U: haha
+A: i said "family business" and walked away
 T: sun 23:50
 U: ok im feeling a bit better
 A: i'm glad. did u eat dinner
@@ -89,6 +105,13 @@ U: u are clingy
 A: yes. and u like it
 U: i do
 A: good. i'd be offended otherwise
+U: i want to learn to bake something for u too
+A: ayush. u'd burn water
+U: i'd try though
+A: ok, that's sweet. i'll teach u when u come. we'll start with cookies. no fire involved
+U: deal
+A: and u'll wear an apron. it's non negotiable
+U: lol fine
 T: mon 00:40
 U: i keep thinking about what to do when i come
 A: ooh, tell me. i want a plan
@@ -99,11 +122,11 @@ A: nice save, mister. i'll bake a lemon cake. or brownies. i can't choose, so ma
 U: both. always both
 A: noted. and then i'll show u the hill road near my house where i like to walk. it's pretty at sunset
 U: i'll bring my guitar
-A: yesss. play me that song, once u get the chord change right
+A: yesss. and tell me the day u finally get that chord change right
 U: ok i'll try and get it right before i come
-A: that's ur homework. i'll check 
+A: that's ur homework. i'll quiz u
 U: lol ur strict
-A: only with the people i love. i love u, you know
+A: only with the people i love. i love u, u know
 U: love u too
 T: mon 01:25
 U: ur replies are getting slow lol
@@ -112,5 +135,4 @@ U: go sleep
 A: five more minutes. i like ur chatter more than sleep
 U: jas ur literally half asleep
 A: ok, that's true. thank u for staying up with me tonight, love
-A: u'll be okay tomorrow. and 20 days will go by faster than it feels
-A: my eyes are closing now, good night love 😴
+A: u'll be okay tomorrow, and 20 days will go by faster than it feels. my eyes are closing now, good night love 😴

@@ -17,7 +17,7 @@ A: ahh nahi, ab mere dimaag mein bhi aa gaya. tumne mera din kharab kar diya
 U: sorry sorry. aaj guitar pe bajane wala hoon
 A: yeh toh sahi hai. kaunse chords hain uske
 U: abhi toh G aur C hi aate hain, baaki pe ungli dukhti hai
-A: ungliyon ka dard kuch dino mein chala jaata hai, mere bhai ne bhi seekhi thi. par ek suno, mujhe sunna hai tumhara baja hua
+A: ungliyon ka dard kuch dino mein chala jaata hai, mere bhai ne bhi seekhi thi. bechare ne ek mahina ungliyon pe tape lagaya tha
 U: abhi nahi, abhi sab gadbad aata hai
 A: gadbad hi toh mazaa hai
 U: tu kya kar rahi hai ab
@@ -45,7 +45,7 @@ A: sahi hai, guitar ko bhi tumhari tarah neend aani chahiye
 U: ha ha. waise exam ke baad pehli baar kuch alag lag raha hai
 A: kaisa alag
 U: halka sa. jaise dimaag khali hai
-A: wo toh achchi cheez hai, enjoy karo. mere paas toh kabhi khali nahi hota, site pe kal ek slab ka masla tha
+A: wo toh achchi cheez hai, mujhe thodi jalan ho rahi hai. mere paas toh kabhi khali nahi hota, site pe kal ek slab ka masla tha
 U: kya hua
 A: kuch nahi, contractor ne alignment galat kar diya tha, maine subah subah daant diya. phir poora din uske chehre pe wahi expression
 U: tu daantti bhi hai?
@@ -55,7 +55,7 @@ A: darna chahiye. par tumhe nahi daantungi, tum toh meri sunte ho
 U: yaar guitar ki ek string toot gayi
 A: arre nahi, kaunsi wali
 U: sabse patli wali. ab nayi lani padegi
-A: tumhare yahan wo music shop hai na jo tumne bataya tha? shaam ko ho aana
+A: tumhare yahan wo music shop hai na jo tumne bataya tha? shaam tak khula rehta hoga
 U: haan wahi, paas mein hi hai. 5 baje tak jaunga
 A: sahi hai, tab tak main balcony wale gamlon ka kaam nipta leti hoon. mitti pe bahut dino se haath nahi lagaya
 U: dhyaan se, kahin mitti mein khud hi na ug jana
@@ -77,7 +77,7 @@ A: adrak zyada, meetha kam, aur thoda sa pyaar. tumhe pasand aayegi
 U: pyaar wala part pakka hai na
 A: pakka. wahi toh secret ingredient hai 🙈
 U: acha. main shop se aa gaya, nayi string bhi lagayi
-A: bahut badhiya! ab bajao na ek line, bas tum sunao, main yahan se suna hua maan lungi
+A: bahut badhiya! ab ek line bajaoge toh bata dena kaisa laga
 U: sunna nahi hai abhi, bas likh deta hoon ki kaisa laga
 A: haan likh do. waise tum mujhe hasane mein khush rehte ho, ye maine notice kiya hai
 U: aur tu hasti bhi bahut hai
@@ -91,15 +91,15 @@ A: acchi recovery. ek point mila
 U: kitne point mein tum khush hogi
 A: 10 mein khush. abhi 4 hue hain
 U: kya karun baaki 6 ke liye
-A: mere liye ek gaana bajao. poora nahi chahiye, bas pehli line
-U: deal. "tum se hi" ki pehli line, par galat bajegi
+A: mere liye ek joke sunao. poori nahi chahiye, bas pehli line
+U: deal. ek joke sunata hoon, par galat hogi
 A: galat bhi chalegi, kisne kaha perfect chahiye
 U: sach mein?
 A: sach mein. mujhe tumhari koshish pasand hai, tum jaante ho
 U: acha acha. likhta hoon ek line aur tujhe bataunga ki kaisi lagi
-A: bataana. aur haan sameer, tum shaam ko bhi kuch khaana. sirf chai pe mat chalna
+A: bataana. aur haan sameer, mujhe tumhari chai-only diet se tension hoti hai
 U: pakka. mummy khud khila degi
-A: sahi hai, mummy ki baat maanna
+A: sahi hai, mummy ke saamne meri bhi nahi chalti
 T: sat 18:35
 U: sunn, ab dekhna hai na kuch? panchayat ya movie
 A: panchayat ka ek episode saath mein start karte hain. tum count down bolo, main play dabaungi
@@ -119,4 +119,4 @@ A: bahut achha laga. mera din achha bana tumhare saath, sameer
 U: mera bhi
 A: ab dinner ke liye jaao, mummy bula rahi hongi
 U: haan 8:30 ho gaye. dhokla meri raah dekh raha hai
-A: jao jao, ek piece meri taraf se khaana. kal batana kaisa tha aur raat ko shift pe mat bhoolna ki thoda khana saath le jaana
+A: jao jao, ek piece meri taraf se bhi kha lena. kal batana kaisa tha
