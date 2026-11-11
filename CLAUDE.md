@@ -597,27 +597,36 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   repeats in and across chats. Pilot 20 (10 Sonnet, 10 Opus) all good,
   Sonnet chosen. cl-0001..0140 written and all pass; cl-0001..0080 reviewed
   by Opus (continuity, Hinglish, no calls/photos/hearing, clean endings,
-  less coaching). Running (2026-11-11 evening): review of cl-0081..0140 and
-  round 3 writers cl-0141..0200. Usage-limit stops happen with ~20 agents in
+  less coaching). Usage-limit stops happen with ~20 agents in
   parallel; stopped agents keep their work and are resumed with SendMessage.
-  **State at hand-off (2026-11-11, ~23:00):** 152 raw files; cl-0001..0140
-  pass; cl-0001..0080 reviewed (Opus); review of cl-0081..0140 was cut off
-  by the usage limit midway (some files partly edited, all still pass);
-  cl-0141..0200 partly written (12 files, 8 of them cut off / failing).
-  Usage: ~100k tokens per writer agent, ~110k per Opus reviewer; most of it
-  is context re-sent on each tool call and checker fix loops. **Lean plan
-  agreed:** finish cl-0141..0200 with Sonnet, at most 6 agents at a time;
-  review only a sample (1 in 3, plus chats the writer did not fully re-read)
-  with Sonnet; stop at ~200 chats; build with `--synth`, the user trains
-  run 12, then compare with run 11 on `harness/longchat_eval.py` (read the
-  transcripts, counters miss incoherence) before writing more. **To resume:** check which
-  raw files exist, run `claude_convert.py` over all, review what is new,
-  then continue with the next 60 cards in 12 Sonnet writers of 5, followed
-  by an Opus review pass per round.
+  **Done (2026-11-11/12, lean plan):** cl-0141..0200 finished by 12 Sonnet
+  writers of 5 (max 6 at once; 65-105k tokens each). No writer did a full
+  re-read, so all 60 were reviewed by Sonnet (16 reviewers of 5, 53-65k
+  each, checklist in one shared file instead of the full brief), plus a
+  1-in-3 sample (20) of cl-0086..0138 not touched by the cut-off Opus pass
+  (that pass edited cl-0081..0085, 0101..0105). Reviewers fixed 2-14 lines
+  per chat: her hearing/seeing/smelling his side (guitar, laugh, voice),
+  photos/dp/memes/links, death idioms ("i'm dead", "kill me", "marr gayi"),
+  "kal"/"aaj" and clock slips, Hinglish gender, coaching. The other 30 of
+  81-140 and the Opus-reviewed 1-80 got only a keyword pass by Claude (27
+  fixes). **The checker misses these slips; a keyword grep for
+  hear/sun/awaaz, pic/photo/dp, dead/kill/mar is a cheap extra filter.**
+  All 200 pass; `--build` -> 200 chats; `data/build.py --synth` -> 1200
+  windowed examples (6 per chat, last 16 messages; max 582 tokens, none cut
+  at 1024). Train 1494 conversations -> **5047 examples**, valid unchanged
+  (58 -> 154, same as run 11). `configs/run12.yaml`: 5047 iterations (2
+  epochs at batch 2), warm-up 100, cosine 4947 steps, otherwise as run 11.
+  **Next:** the user trains run 12 (`.venv/bin/mlx_lm.lora -c
+  configs/run12.yaml`), then Claude runs `harness/longchat_eval.py` (w16
+  and full, read the transcripts) and `--suite clock` / `--suite app` on
+  run 12 vs run 11 and reports plainly whether long chats improved; only
+  then decide on writing more chats (cards cl-0201..0500 are unused).
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
   varied greetings.
+- Pending (not started): app repeat-guard change (phrase loops, not only
+  whole-reply similarity) and a ~16-message history window in the app.
 - Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
   enabling fail2ban, and whether to keep the abliterated model in service.
   The user chose to keep the world-readable copy of the VM key in
