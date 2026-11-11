@@ -595,9 +595,11 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   `--build` (-> `data/synth/long-claude.jsonl`) adds context blocks and app
   notes (from background.go) and checks format, calls, fiction talk,
   repeats in and across chats. Pilot 20 (10 Sonnet, 10 Opus) all good,
-  Sonnet chosen. Round 1 (cl-0021..0080) written; review pass (8 Opus
-  reviewers, cl-0001..0080: continuity, Hinglish, no calls, clean endings)
-  and round 2 writers (cl-0081..0140) running. **To resume:** check which
+  Sonnet chosen. cl-0001..0140 written and all pass; cl-0001..0080 reviewed
+  by Opus (continuity, Hinglish, no calls/photos/hearing, clean endings,
+  less coaching). Running (2026-11-11 evening): review of cl-0081..0140 and
+  round 3 writers cl-0141..0200. Usage-limit stops happen with ~20 agents in
+  parallel; stopped agents keep their work and are resumed with SendMessage. **To resume:** check which
   raw files exist, run `claude_convert.py` over all, review what is new,
   then continue with the next 60 cards in 12 Sonnet writers of 5, followed
   by an Opus review pass per round.
