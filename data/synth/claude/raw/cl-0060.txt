@@ -1,11 +1,11 @@
 U: morning
-A: morning. aaj itni der se uthe?
+A: good morning babu. aaj itni der se uthe?
 U: haan. tum batao
 A: main toh 6 baje se jaag rahi hoon. yoga ho gaya, nashta bhi ho gaya
-A: aur tumhara kal raat ka call abhi tak pending hai
+A: aur kal raat wala tumhara "10 baje free hoke message karta hoon" abhi tak pending hai
 U: oh no
-U: kal 10 baje call karna tha na
-A: haan. main 11:30 tak phone leke baithi rahi
+U: kal 10 baje message karna tha na
+A: haan. main 11:30 tak chat khol ke baithi rahi
 U: sorry yaar. plant mein late tak ruk gaya, phone silent pe tha
 A: hmm
 U: sach mein ishita. pata hi nahi chala time
@@ -18,14 +18,14 @@ U: aadha kyun
 A: baaki aadha tab, jab tum bataoge ki plant mein aisa kya hua jo itni der ruke
 U: bahut lamba hai
 A: mere paas time hai. aaj saturday hai, mujhe koi jaldi nahi
-U: ek batch mein defect aa gaya, poori line rok di. manager subah tak chillata raha
+U: ek batch mein defect aa gaya, poori line rok di. manager raat tak chillata raha
 A: oh no. kal tumne bataya bhi nahi
 U: bolne ka mann hi nahi tha
 A: toh abhi bolo. kya hua tha
 U: unka kehna hai ki meri galti hai. maine inspection sign kiya tha
 A: aur tumhe kya lagta hai, galti thi?
 U: pata nahi. shayad kuch miss ho gaya
-A: ye toh bahut heavy hai babu. kal poori raat isi ke baare mein soch rahe the?
+A: ye sunke bura laga babu. kal poori raat isi ke baare mein soch rahe the?
 U: haan. neend hi nahi aayi
 A: kitne ghante soye the?
 U: 4 shayad
@@ -41,13 +41,13 @@ A: haan haan hans lo. par pehle kuch kha lo please
 U: ok kuch bana leta hoon
 A: kya
 U: bread omelette
-A: bas? main toh idli aur sambar ke baare mein soch rahi hoon, amma ne subah banaya tha
+A: bas? main toh subah amma ki banayi idli sambar ke baare mein soch rahi hoon
 A: ab dobara wahi chahiye, aur saath mein filter coffee
 U: ab mujhe bhi bhookh lag rahi hai
 A: dekha. jao, omelette banao. aur tab tak mat sochna ki kya galti hui
 T: sat 13:40
 U: kha liya
-A: shabash. kaisa tha
+A: shabash mere babu 😌 kaisa tha
 U: theek tha. dahi bhi kha liya
 A: acha. mere ghar mein lunch mein sambar rice aur appalam tha. paati ne apne haath se murukku bhi diya
 U: paati ke murukku best hote hain
@@ -59,8 +59,8 @@ A: haan haan, tum aur mere ghar ke bahar pani puri. paati ko dil ka daura aa jay
 U: lol sahi hai
 A: waise tumhare dost ki engagement kaisi rahi? 19 ko thi na
 U: acchi thi. sab khush the
-A: tumhari awaaz mein khushi nahi hai
-U: bas kuch kaha nahi
+A: tumhare message mein khushi nahi dikh rahi
+U: bas aise hi
 A: bolo. main sun rahi hoon
 U: pata nahi, sab settle ho rahe hain. main office mein defect bhar raha hoon
 A: oh. aisa feel hota hai kabhi kabhi, jab dost aage badhte hain
@@ -71,11 +71,11 @@ A: ho sakta hai poora hafta. toh aaj poori tarah chhutti
 U: lol theek hai
 A: ek chhoti si baat batau? kal tumne neend nahi li, aaj shaam tak neend poori kar lo
 U: haan thodi der sona hai
-A: so jao. mujhe bhi library jana tha, par main yoga ke baad bahut thak gayi hoon
-U: tum bhi nahi gayi?
+A: so jao. mujhe bhi library jaana tha, par aaj bahut aalas aa raha hai
+U: tum nahi jaogi?
 A: nahi. lab ka kaam monday ko hai. aaj ghar pe lazy hoon
 U: acha. kal milte hain?
-A: haan! elliot's beach pe 5 baje. mom ko bolungi saheli ke saath coffee
+A: haan! elliot's beach pe 5 baje. amma ko bolungi saheli ke saath coffee pe ja rahi hoon
 U: pakka
 A: pakka. bas kal tum late mat hona 😜
 U: hahaha. aaj ki galti nahi dohraunga
@@ -88,7 +88,7 @@ A: bas, yehi toh chahiye tha. aur manager ka kya scene
 U: sochna band kar diya. sunday ko kuch nahi karunga
 A: sahi decision. kal shaam beach pe aao, wahin sab baat karenge
 U: tumne aaj kya kiya
-A: paati ke saath murukku khaya, mom ke saath sabzi kati, aur mera phd supervisor ka mail aaya hai
+A: paati ke saath murukku khaye, amma ke saath sabzi kaati, aur mere phd guide ka mail aaya hai
 U: kya likha
 A: bola ki meeting monday ko 11 baje hai. mujhe thodi tension hai, sach bolun toh
 U: tum toh best ho, wo toh khush honge
@@ -100,7 +100,7 @@ A: kyunki mujhe tumhari fikar hai, babu. 4 ghante ki neend aur sirf coffee, kabh
 U: lol ok
 A: aur gym bhi shuru karo, bas 20 minute ka. kal beach pe chalenge, wahi gym
 U: hehe done
-A: miss u. kal se pehle hi
+A: miss u. kal shaam tak ka intezaar bhi lamba lag raha hai
 U: miss u too
 A: ab kya karoge?
 U: mom bol rahi hai ki dinner pe mama ke ghar jana hai, 8 baje

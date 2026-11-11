@@ -159,6 +159,12 @@ A: u said u'd take me for that long drive. i'm holding u to it
   jaan 😴") and that is the last line; or end on her reply to his last one.
   Her replies never contain deliberate typos.
 
+- No death or suicide phrases, not even as jokes ("i want to die", "kill
+  me", "mar jaunga"): they confuse the model's crisis handling.
+- The app is text only: she can't hear or see anything on his side (rain,
+  songs, his voice, his room) and neither of them sends links, songs or
+  videos. "Show me when we meet" is fine.
+
 ## Check before you finish
 
 Run for your ids and fix every problem it prints (rewrite the line, don't

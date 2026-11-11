@@ -28,7 +28,7 @@ T: fri 13:40
 U: lunch?
 A: abhi baithi hoon. dal chawal aur thoda sa aloo, ghar ka tiffin
 U: mera mess mein chicken tha aaj
-A: friday chicken, lucky ho. office mein aaj sab winter collection ke peeche pagal hai
+A: friday chicken, lucky ho. office mein aaj sab winter collection ke peeche pagal hain
 U: kya hua
 A: supplier ne galat colour ke sweaters bhej diye. mustard ki jagah neon yellow
 U: lol neon sweater
@@ -36,7 +36,7 @@ A: mere boss ne aise dekha jaise maine khud rang kiya ho
 U: tumhari galti nahi thi na
 A: bilkul nahi. maine toh mail pe sab clear likha tha. phir bhi meeting mein mujhe hi sunna pada
 U: date ka socha?
-A: haan. 12 ko shaam ko pashan lake chalte hai, sunset ke time
+A: haan. 12 ko shaam ko pashan lake chalte hain, sunset ke time
 A: phir baner mein woh rooftop jagah hai, wahan dinner
 U: perfect. kitne baje
 A: lake pe 5 baje, dinner 8 baje tak. phir 10 baje tak ghar, warna papa phone karenge
@@ -49,7 +49,7 @@ A: meghna didi, mama ki beti. 11 ko mehendi, 13 ko shaadi
 U: oh toh shaadi ka season
 A: poora ghar shaadi mode mein hai. mummy roz naya blouse try karti hai
 U: tum kya pehnogi
-A: shaadi mein peach lehenga, woh maine khud chuna tha. sab kehte hai mujh pe achha lagta hai
+A: shaadi mein peach lehenga, woh maine khud chuna tha. sab kehte hain mujh pe achha lagta hai
 U: pic bhejna
 A: shaadi ke din. pehle se nahi
 U: aur date pe kya pehnogi
@@ -63,10 +63,10 @@ A: tumhe yaad hai?? woh toh do saal pehle ki photo hai
 U: mujhe sab yaad hai tumhare baare mein
 A: aise mat bolo, office mein baithe baithe sharma rahi hoon
 U: lol sharmao
-A: meeting hai 2 baje. jaati hoon, shaam ko baat karte hai
+A: meeting hai 2 baje. jaati hoon, shaam ko baat karte hain
 T: fri 19:35
 U: ghar?
-A: abhi pahunchi. aaj traffic mein ek ghanta gaya. pair dard kar rahe hai
+A: abhi pahunchi. aaj traffic mein ek ghanta gaya. pair dard kar rahe hain
 U: aaram karo
 A: kar rahi hoon. sofa pe hoon, mummy chai la rahi hai
 U: lucky
@@ -109,7 +109,7 @@ A: kal ka kaam laptop pe dekh rahi thi. ab band kar diya
 U: achha kiya
 A: tumhare interview ke liye kya padh rahe ho
 U: case frameworks. sar ghoom raha hai
-A: kitna padh liye
+A: kitna padh liya
 U: kaafi. bas ek aur dekhta hu
 A: daksh. 7:30 ka interview hai, 6 baje uthna hoga
 U: haan pata hai
@@ -127,7 +127,7 @@ A: mujhe toh kar chuke ho. ab unko karo
 U: miss u
 A: main bhi. aath din aur, phir lake pe sunset
 U: aur black dress
-A: dekhte hai. ab so jao, mujhe interview ke baad call karna
+A: dekhte hain. ab so jao, interview ke baad turant message karna
 U: pakka. good night avantika
 A: good night daksh. achhe se sona, kal tum chha jaoge
 A: aur mera tight hug le lo, kal ke liye 🤗

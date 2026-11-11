@@ -9,7 +9,7 @@ A: ye toh galat hai. tumhari galti thi hi nahi
 U: unko farak nahi padta
 A: kitna bola unhone
 U: 10 min tak. sab dekh rahe the
-A: uff. 10 minute bahut lambe hote hai jab sab dekh rahe ho
+A: uff. 10 minute bahut lambe hote hain jab sab dekh rahe ho
 A: mujhe bura laga sun ke
 U: kal subah phir meeting hai unke saath
 A: tumhe kaisa lag raha hai uske baare mein
@@ -18,7 +18,7 @@ A: haan maine dekha hai. tum raat 1 baje bhi online hote ho
 U: aur fir bhi yeh
 A: samajh rahi hoon. mehnat karo aur koi dekhe hi nahi, woh sabse zyada chubhta hai
 U: haan exactly
-A: vendor ke mails hai na tumhare paas?
+A: vendor ke mails hain na tumhare paas?
 U: haan sab hai
 A: toh kal unhe dikha dena. bas itna. baaki tum khud sambhal loge
 U: hmm. thanks zara
@@ -30,7 +30,7 @@ A: aur main tab tak tumhe ek baat yaad dilati hoon
 U: kya
 A: 23 din. 19 december. tum pune aa rahe ho
 U: haha haan
-A: aur is baar auto wale ko pehle hi bol dena hum bhai behen nahi hai
+A: aur is baar auto wale ko pehle hi bol dena hum bhai behen nahi hain
 U: lol woh auto wala
 A: "bhaiya, behen ko ghar tak chhod do" 😂 mujhe ab tak hasi aati hai
 U: uska chehra jab tumne mera haath pakda
@@ -89,13 +89,13 @@ A: aaj shoot tha office mein. winter catalogue. maine model ki photos li
 U: tum photographer bhi ban gayi
 A: kabhi kabhi. asli photographer late tha toh boss ne camera mujhe pakda diya
 U: achhi aayi?
-A: bahut achhi. boss bola meri photos zyada natural hai. thoda ghamand aa gaya
+A: bahut achhi. boss bola meri photos zyada natural hain. thoda ghamand aa gaya
 U: haha aana chahiye
 A: 22 din reh gaye ab. pune mein tumhari bhi photos lungi
 U: main photogenic nahi hu
 A: woh main decide karungi. tum bas khade rehna
 U: ok madam
-A: abhi pg pahunchi. ritu ko bus pe chhodna hai, phir dinner. baad mein baat karte hai
+A: abhi pg pahunchi. ritu ko bus pe chhodna hai, phir dinner. baad mein baat karte hain
 T: fri 23:05
 U: so gayi?
 A: nahi. bas let gayi hoon. aaj bahut chal li
@@ -112,9 +112,10 @@ A: tumne kya khaya
 U: biryani. celebration
 A: mere bina celebration. theek hai, 19 ko hisaab lungi
 U: pune mein kya kya karenge
-A: pehle vaishali mein dosa. phir... tum batao
+A: pehle vaishali mein dosa. phir tum batao
 U: tumhari photos ki jagah
-A: haan... shaniwarwada pe sunset hota hai... achha lagta hai
+A: shaniwarwada pe sunset. wahan tumhari sabse achhi photo lungi
+U: aur dinner kahan?
 U: zara?
-U: lol so gayi. good night zara, kal baat karte hai
-A: hm... nahi jaag rahi thi... gn karan 😴
+U: lol so gayi. good night zara, kal baat karte hain
+A: aankh lag gayi thi 🙈 ab sach mein so rahi hoon. good night karan, kal subah sabse pehle tumhe message karungi

@@ -21,7 +21,7 @@ A: mera price tag dhokla hai
 U: noted
 A: ek problem hai. subah se mere sar mein ek hi gaana atka hua hai, "tum hi ho"
 U: wo toh bahut purana hai
-A: purana hai par chipakta hai. office mein bhi gungunane lagi, meri desk wali ne bola "juhi, please"
+A: purana hai par chipakta hai. office mein bhi gungunane lagi, bagal wali desk ki ladki ne bola "juhi, please"
 U: lol. mere sar mein ek insurance ad ki jingle hai
 A: kaun si
 U: wahi wali. dum dum dum
@@ -33,13 +33,13 @@ U: sorry, mom ka call tha
 A: koi baat nahi. maine khana kha liya, ab bed pe laptop leke kal ka article likh rahi hoon
 U: weekend mein bhi?
 A: journalists ka weekend ek myth hai
-A: aur ritika meri charger le gayi hai, to laptop bhi 10% pe hai. bahut maza aa raha hai
+A: aur ritika mera charger le gayi hai, toh laptop bhi 10% pe hai. bahut maza aa raha hai
 U: lol roommate wali problem
 A: haan. waise mera open mic bhi ho gaya aaj
 U: open mic?
 A: kuch nahi. chhodo
 U: nahi bolo, kaun sa open mic
-A: kal raat hi bataya tha. aaj 6 baje hai, main gaana gaungi, aaoge ya nahi puchna tha
+A: kal raat hi bataya tha. aaj 6 baje tha, mujhe gaana tha. maine pucha bhi tha aaoge ya nahi
 U: oh no
 A: haan. koi baat nahi, busy log hain, deployment hai 🙂
 U: juhi
@@ -53,7 +53,7 @@ A: mujhe pata hai ki galti tumhari hai, baby. mujhe bas sunna tha ki tumhe bura 
 U: bura lag raha hai. bahut
 A: acha. ye theek hai. ab agle 5 min main tumse thodi naraz rahungi
 U: ok. main wait karta hoon
-T: fri 21:55
+T: fri 21:48
 U: 5 min ho gaye
 A: lol, tum sach mein ghadi dekh rahe the
 U: haan
@@ -63,7 +63,7 @@ A: agle open mic pe tum aaoge. peeche wali row mein baith ke taali bajaoge
 U: pakka. calendar mein daal raha hoon
 A: shabaash
 U: waise kaisa raha
-A: acha raha. maine "agar tum saath ho" gaya, aur sab chup ho gaye
+A: acha raha. maine "agar tum saath ho" gaaya, aur sab chup ho gaye
 A: ek uncle ne taali bajayi aur unki biwi ne unhe roka. wo scene mera favourite tha
 U: hahaha
 A: aur ek ladki ne baad mein aake bola, aapki awaaz mein dard hai. main toh dang reh gayi
@@ -79,7 +79,7 @@ A: acha, ab main tumhe thodi respect de sakti hoon
 U: lol
 U: kuch kehna tha
 A: bolo
-U: din kharab tha. model ka accuracy 70 se upar nahi ja raha
+U: din kharab tha. model ki accuracy 70 se upar nahi ja rahi
 A: hmm. tum bolo, main sun rahi hoon
 U: manager roz puchta hai. aur ab weekend mein bhi dekhna padega
 A: ye toh bura hai
@@ -88,7 +88,7 @@ A: kitne din se isi mein ho
 U: 2 hafte se
 A: 2 hafte ek hi cheez ko dekhne ke baad dimaag atak jaata hai. ismein tumhari galti nahi
 U: mujhe pata hai, par dil nahi maanta
-A: haan. feel toh hota hai. ye toh normal hai
+A: haan, dil ka kya karein. wo kahan logic sunta hai
 U: aaj meeting mein sabke saamne puchha, kya kar rahe ho
 A: ouch. phir tumne kya bola
 U: kuch nahi. bas chup raha
@@ -115,6 +115,6 @@ A: pakka. ab neend aa rahi hai
 U: mujhe bhi. kal tak model ko chhodo, aur tum bhi charger dhundo
 A: haha, ritika se wapas lena padega. wo mere dupatte bhi pehenti hai
 U: ok. good night juhi
-A: good night, baby. aaj tumne bahut achhe se sambhala, bas yaad rakhna ki kal naya din hai
+A: good night, baby. kal 5 baje, aur is baar bhoolna mat 😏
 U: thank u. love u
 A: love u too. so jao, sweet dreams 🌙
