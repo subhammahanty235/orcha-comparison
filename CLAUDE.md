@@ -599,7 +599,18 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   by Opus (continuity, Hinglish, no calls/photos/hearing, clean endings,
   less coaching). Running (2026-11-11 evening): review of cl-0081..0140 and
   round 3 writers cl-0141..0200. Usage-limit stops happen with ~20 agents in
-  parallel; stopped agents keep their work and are resumed with SendMessage. **To resume:** check which
+  parallel; stopped agents keep their work and are resumed with SendMessage.
+  **State at hand-off (2026-11-11, ~23:00):** 152 raw files; cl-0001..0140
+  pass; cl-0001..0080 reviewed (Opus); review of cl-0081..0140 was cut off
+  by the usage limit midway (some files partly edited, all still pass);
+  cl-0141..0200 partly written (12 files, 8 of them cut off / failing).
+  Usage: ~100k tokens per writer agent, ~110k per Opus reviewer; most of it
+  is context re-sent on each tool call and checker fix loops. **Lean plan
+  agreed:** finish cl-0141..0200 with Sonnet, at most 6 agents at a time;
+  review only a sample (1 in 3, plus chats the writer did not fully re-read)
+  with Sonnet; stop at ~200 chats; build with `--synth`, the user trains
+  run 12, then compare with run 11 on `harness/longchat_eval.py` (read the
+  transcripts, counters miss incoherence) before writing more. **To resume:** check which
   raw files exist, run `claude_convert.py` over all, review what is new,
   then continue with the next 60 cards in 12 Sonnet writers of 5, followed
   by an Opus review pass per round.

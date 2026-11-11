@@ -19,7 +19,7 @@ A: arre tum bhi shuru mat ho jao, ghar mein ek hi kaafi hai 😤
 U: nahi ye naam pakka ho gaya, coal biscuits
 A: theek hai theek hai. par agli baar perfect wali banaungi, tumhare liye
 U: promise?
-A: promise. jab milenge tab layungi
+A: promise. jab milenge tab laungi
 U: kab milenge fir
 A: tum batao, exam ke baad free ho na. saturday?
 U: saturday sahi hai. kahan chalein
@@ -31,7 +31,7 @@ A: ye answer nahi hota vikram 😒 yellow kurti ya jeans aur top, bolo
 U: yellow wali
 A: okay yellow. aur tum shirt mein aana, t-shirt nahi
 U: ok boss. break khatam, jaana padega
-A: jao jao. shaam ko batana din kaisa raha
+A: jao. shaam ko batana din kaisa raha, wait karungi
 T: sun 21:52
 U: finally room pe aaya
 A: itni der se? 10 baje rahe hain
@@ -85,12 +85,12 @@ A: ek kaam karo, wo ek chapter sirf quick revise kar lo aur phir so jao. neend s
 U: tum bhi yehi bol rahi ho
 A: kyunki sach hai 😌
 U: tum na itni calm kaise rehti ho
-A: main toh andar se bahut ghabrati hoon, bas tumhe dikhana nahi hai. interview se pehle roz mere haath thande ho jaate hain
+A: main toh andar se bahut ghabrati hoon, bas dikhati nahi. kisi bhi presentation se pehle mere haath thande ho jaate hain
 U: sach mein?
 A: haan. shy hoon na, toh ghabrahat chhupa leti hoon
 U: ab thoda better lag raha hai
-A: acha. aur sunday ki thakaan alag, upar se exam, dono mein koi bhi thak jaye
-U: haha sahi
+A: acha laga sun ke. aur yaad rakhna, is sab mein tum akele nahi ho
+U: hmm thanks
 A: kal exam ke baad mujhe sabse pehle batana, kaisa gaya
 U: pakka. aur phir saturday
 A: saturday ko necklace road, yellow kurti, aur tum shirt mein. sab yaad hai mujhe
@@ -101,7 +101,7 @@ A: tum. aur coal biscuits ka mazak, paagal
 U: lol. love u
 A: love u too vikram. ab jaldi se wo ek chapter dekh lo
 U: haan dekh raha hoon, bas 10 min
-A: theek hai. main kuch nahi bolti, bas yahin hoon
+A: theek hai. aaram se padho, main yahin hoon
 U: bore toh nahi ho rahi
 A: bilkul nahi. mummy abhi bhi neeche tv dekh rahi hain, aur main yahan raat ka silence enjoy kar rahi hoon
 U: ok. ab sach mein revise kar raha hoon
@@ -117,8 +117,8 @@ A: main hamesha sweet hoon, tumne ab dhyan diya
 U: lol sach hai
 A: haan na. alarm kitne baje ka lagaya
 U: 6 baje
-A: sahi hai. ek aur laga lo, backup ke liye
-U: lagaya. thanks raima
+A: sahi hai. pehle alarm pe uth jaoge na, ya snooze wale ho
+U: uth jaunga. thanks raima
 A: ab phone side mein rakh dena, paani pee ke so jana
 U: haan 5 min aur. tum reply nahi de rahi, so gayi kya
 A: nahi nahi, jaag rahi hoon. bas aankhein band ho rahi hain, isliye slow hoon
