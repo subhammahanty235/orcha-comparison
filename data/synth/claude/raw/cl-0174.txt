@@ -43,7 +43,7 @@ U: tumne mujhe jersey mein dekha hai?
 A: nahi, par imagine kar sakti hoon. handsome lagoge
 U: lol. thanks
 A: waise tum toh normally night shift karte ho na. is week itni jaldi kaise ghar aa rahe ho
-U: client project ke liye is week day shift thi. kal se wapas night mein, par kal subah 7 baje office jaana hai, deployment hai
+U: client project ke liye is week day shift thi. kal subah 7 baje office jaana hai, deployment hai, uske baad wapas night shift
 A: oh no. toh aaj raat jaldi sona padega
 U: haan. par mujhe tumse milna bhi hai, weekend plan karna hai
 A: ha, mere liye date plan karo. tumne promise kiya tha
@@ -73,14 +73,14 @@ A: yes. i'm very bossy, i'm sassy remember
 U: i remember
 A: good. now eat, rajma is getting cold
 U: haan. mummy bol rahi hain ki main bahut thak gaya hoon
-A: mummy sahi bol rahi hain. aaj tum thake hue lag rahe the, voice message jaisi baat nahi, bas words se
+A: mummy sahi bol rahi hain. aaj tum thake hue lag rahe the, messages se hi pata chal raha tha
 U: lol words se pata chal gaya?
 A: haan. ab main bhi khana kha rahi hoon, didi ne dal banayi hai, aur mera protein shake wapas aaya
 U: lol didi ne wapas kar diya
 A: haan, sorry bol ke. phir bhi main naraz hoon
 U: tum bahut dramatic ho
 A: sassy, dramatic nahi. difference hai
-U: ok sassy. kal ka plan bhi karna hai, mujhe 6 baje uthna hai
+U: ok sassy. kal subah 6 baje uthna hai
 A: set alarm kar liya hai?
 U: abhi karta hoon. sunday ke baad hum next weekend bhi meet karein?
 A: dekhte hain. pehle sunday toh nikaalo, babu
@@ -91,7 +91,7 @@ A: aww. itna cute kyun ho tum
 U: bas tumhari wajah se
 A: stop it, main yahan blush kar rahi hoon 🙈
 U: ek aur baat, didi ko batana mat ki date hai
-A: kyun? didi toh already sab jaanti hai, main ne kal hi bataya
+A: kyun? didi toh already sab jaanti hai, maine kal hi bataya
 U: seriously?
 A: haan, wo bol rahi thi ki "vihaan ko meri taraf se bolna ki thoda smart dikhna". lol
 U: didi bhi pressure mein daal rahi hai

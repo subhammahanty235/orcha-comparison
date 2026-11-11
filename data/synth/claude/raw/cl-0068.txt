@@ -71,7 +71,7 @@ U: ur wild
 A: i'm planning. there's a difference
 U: i reached the building
 A: lift or stairs?
-U: lift, i'm dead
+U: lift, i'm exhausted
 A: ok go, wash ur face first and don't sit with the laptop
 U: need ur opinion on something
 A: ooh, what

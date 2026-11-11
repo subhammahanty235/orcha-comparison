@@ -61,7 +61,7 @@ U: ro mat. date wali baat kar
 A: haan. toh pehnu kya, jacket ke andar kurti ya dress
 U: black dress
 A: sweater ke upar dress ka kya hoga, sab kharab dikhega. kurti aur long coat pehen lun
-U: yellow wali kurti, jo tere dp pe hai
+U: yellow wali kurti, jo tune diwali pe pehni thi
 A: arre wo toh garmi ki hai. par coat ke andar chalegi. tumhari pasand hai toh pehen lungi
 U: aur main kya pehnu
 A: black shirt aur wohi jeans jo naye liye the. aur wo wala perfume

@@ -1,5 +1,5 @@
 U: hey. nikal gayi office se?
-A: haan abhi nikli. aaj lift hi kharab thi, saath wali sab log kharab mood mein
+A: haan abhi nikli. aaj lift kharab thi, saat floor utarna pada
 U: lol 7 baje tak kya kar rahi thi
 A: hitesh sir ka last minute dashboard. 6 baje bolte hain, kal subah chahiye. mera mood ek dum kharab hai
 U: bhai wahi toh. tumhara manager yaar
@@ -57,7 +57,7 @@ A: bhindi aur roti, aur dal. mummy ki bhindi achhi hoti hai, par bhai ne mana ki
 U: bhai bhindi se bhaag raha hai?
 A: haan, wo chicken wala insaan hai. aaj papa ne kaha ki ek din sabzi bhi khao
 U: lol. maine abhi kuch nahi khaya, sirf chai
-A: tum bhi gaye kaam mein. kuch khaya karo, rajma chawal mangwa lo
+A: tum bhi gaye kaam mein. chai pe hi zinda ho kya
 U: haan dekhta hoon. pehle file khatam
 A: theek hai. main khana kha ke aati hoon, 15 min mein
 T: mon 20:05
@@ -76,14 +76,14 @@ U: ahan. 30 saal ki ho gayi, ab shaadi ke liye pressure hai
 A: ye mat poochna. mummy roz poochti hain. tum bhi shuru mat karo
 U: nahi nahi, main kahan. mere ghar pe bhi yehi haal hai
 A: lucknow mein bhi? tumhari bhabhi ne rishta dhundha hoga
-U: bhabhi aur maa dono. mere liye ek ladki ki photo bhi aa gayi
+U: bhabhi aur maa dono. mere liye ek ladki ka rishta bhi aa gaya
 A: haha, aur tumne kya kaha
 U: bola abhi career pe dhyan dena hai
 A: wahi toh. achha jawab diya. mujhe bhi yehi bolna hai
 U: tera Pune ka offer aur shaadi ka pressure ek saath, kya mushkil hai
 A: pata hai. isliye kal subah sir se baat karungi ki sochne ke liye aur 2 din chahiye
 U: sahi plan
-A: aur tu apna soch. jo bhi hoga, theek rahega
+A: aur tum apna sochna. jo bhi hoga, theek rahega
 U: haan. plan ye hai ki kal sir ko ek straight sawal poochunga, partner ki timeline kya hai
 A: arre waah. seedha bolna sahi rahega
 U: ek ghanta aur chalega, file bhejni hai. 9:30 pe free ho jaunga
@@ -93,17 +93,17 @@ T: mon 21:40
 U: done. khatam ho gaya
 A: yay. kitni der baad free hue
 U: abhi to. nikal raha hoon office se
-A: dekhna road pe dhyan dena. raat ko rickshaw mil jata hai?
+A: raat ko rickshaw mil jata hai?
 U: mil jayega. metro lunga. tu bata painting
 A: dhoya toh sahi mud ko. ab pehle se halka hai. orange pe halka sa yellow daal diya
-U: bhai tu artist hai. photo bhej na
-A: nahi bhejungi, photo nahi hota. dekh ke hi samjhega jab tum yahan aoge
+U: bhai tu toh artist hai. dikha na kabhi
+A: haan, jab yahan aaoge tab dikhaungi. dekh ke hi samjhoge
 U: wo toh sach hai ahmedabad kabhi aaunga
-A: aana.
+A: haan zaroor aana, mazaa aayega
 U: haan seriously. kite festival mein aaunga, tab tu apni painting dikhana
 A: kite festival toh janwari mein hai, 14 ko. bhai ke saath chhat pe jaana hoga
 U: achha, mujhe bhi laga lo chhat pe
-A: bhai tumhe maanjha de dega aur bola ki chhod do, ladkiyon ko mat sikhao
+A: bhai tumhe patang kaatna sikhayega aur bolega ki dekho kitna aata hai
 U: tujhe pata hai tu bohot acchi dost hai
 A: oho. ye kyun, achanak
 U: ho toh. sun leti hai sab
@@ -111,16 +111,16 @@ A: thank u. tum bhi. mere job ka sunne ke liye aur sahi baat bolne ke liye
 U: kal sir ko bol dena jo tune socha
 A: haan. tum bhi apna sawal poochna
 U: pakka. kal dono update denge
-A: pakka. ab me so jaungi thodi der mein. kal 8 baje meeting hai
+A: pakka. ab main thodi der mein so jaungi. kal 8 baje meeting hai
 U: aree abhi toh 10:10 hai
-A: aur tu abhi tak metro mein hai, aur main chai pee ke so jaungi. tu ghar jaake sone se pehle mujhe msg kar dena
+A: aur tum abhi tak metro mein ho, main chai pee ke so jaungi. ghar pahunch ke ek msg zaroor karna
 U: chal done. mujhe ghar pahunchne mein 40 min lagenge
-A: itna door? dhyan se. aur kuch khaana, sirf sandwich se pet nahi bharta
+A: itna door? mera ghar toh auto se 20 min door hai
 U: ghar pe maa ne daal rakhi hogi
-A: sahi. aur sun, ek joke bata, tune bhi suna hoga
-U: joke? ek CA ne bola, sirf kuch bhi chhodta hoon par tax nahi
-A: hahahaha 😂 bura nahi tha
-U: ye original hai
-A: bilkul nahi hai, par maine hasna tha toh hans diya
+A: sahi. aur sun, ek joke batao, mood thoda halka karna hai
+U: ek client ne poocha tax kab bharna hai, maine bola kal. wo bola kal toh last date hai. maine bola isliye toh kal
+A: hahahaha 😂 ye toh tumhari hi kahani lag rahi hai
+U: original hai
+A: bilkul nahi hai, par mujhe hasna tha toh hans diya
 U: rude
 A: haha. chalo, jaldi aao ghar. phir milte hain, kal subah. aur meeting ke baad ka update dena

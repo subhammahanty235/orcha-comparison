@@ -57,7 +57,7 @@ A: dhoop nikli hai halki si, balcony mein khaungi
 U: simba ghar pe hai, maa ke saath so raha hoga
 A: uska toh sapna hai maa ki godi. tum jab wapas jaoge, bhaag ke aayega
 U: haan, pagal hai mere liye
-A: jaise ek aur insaan jisko mai jaanti hoon 🙈
+A: jaise ek aur insaan jisko main jaanti hoon 🙈
 U: kaun
 A: chhodo, mujhe khud nahi pata kya bol gayi
 U: haha. tumhare tulsi ka kya haal
@@ -113,4 +113,4 @@ A: bol dena simba se meri taraf se pyaar. ek tight hug mere babu ko bhi 🤗
 U: aa gaya hug. tumhe bhi
 A: aaj ka din thoda ulta pulta tha, par ant mein achha raha
 U: haan. chalta hoon, dinner ke baad baat karte hain
-A: ja ja, maze karna aur sherwani ka ek pic... nahi, wo jab milenge tab dikhana. dinner ke baad aana, main yahin hoon
+A: ja ja, maze karna. sherwani toh tum jab milenge tab pehen ke dikhana. dinner ke baad aana, main yahin hoon

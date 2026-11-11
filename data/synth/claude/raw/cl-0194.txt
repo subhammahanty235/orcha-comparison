@@ -5,7 +5,7 @@ A: bechara 😌 koi bhi kaam ho, khana toh kha lena
 U: pizza mangaya hai
 A: pizza?? lunch mein? aur tumhe dant ke dard ki shikayat hai
 U: acha bas kar. mujhe yaad dilaya ki mangal ko appointment hai
-A: ohh ha, 1 tarikh. kaun se dentist ke paas jaa rahe ho
+A: ohh haan, 1 tarikh. kaun se dentist ke paas jaa rahe ho
 U: dr kulkarni, kothrud mein. cavity check
 A: mujhe pata tha. chai mein itni cheeni daalte ho. bas appointment mat chhodna
 U: nahi chhodunga. tumhare paas aata, par tum mera dant dekh ke hasogi
@@ -15,7 +15,7 @@ A: darr? mujhse? main toh itni pyaari hoon. bas ek drill ki awaaz hai
 U: wahi toh darr hai
 A: acha acha. dr kulkarni se bolna ki halka haath rakhe
 U: ok. aaj shaam ka kya plan
-A: 3 baje tak free hoon, phir mohalla ki ek aunty ka root canal hai, baad mein ghar
+A: 2 baje mohalla ki ek aunty ka root canal hai, 3 baje tak free ho jaungi, phir ghar
 U: ok to shaam ko baat karte hain
 A: haan. aaj raat araam se baithna hai, tumse baat karni hai. series ka kuch dekhein?
 U: panchayat ka naya season? woh to maine dekh liya sab
@@ -30,11 +30,11 @@ T: sat 21:50
 U: wapas. khana kha liya?
 A: haan, didi ne khichdi banayi aur ghee. ab sofa pe hoon, kambal ke andar
 U: aaj ka din kaisa tha
-A: ek bhayankar tha. tumne bola tha 3 baje tak free, hai na, par 5 baje tak clinic mein hi thi. ek bachche ka dant toota hua aa gaya
-U: kuch to gadbad hai. tumne mujhe dopahar ko khud bola tha ki 3 baje free hoon
-A: hmm sahi pakda. 3 baje tak free ka plan tha, par ek emergency aa gayi aur 5 baje tak ruk gayi. galti meri nahi, dantwali emergency thi
+A: ek bhayankar tha. 3 baje free hone wali thi, par 5 baje tak clinic mein hi thi. ek bachche ka dant toota hua aa gaya
+U: arre tumne dopahar ko bola tha 3 baje free ho jaogi. toh 5 baje tak kyun
+A: hmm sahi pakda. 3 baje ka hi plan tha, par ek emergency aa gayi. galti meri nahi, dantwali emergency thi
 U: haha ok maaf kiya. kaisa tha bachcha
-A: bahut cute. rota raha, phir mujhe sticker bhi diya. mere clinic ke stickers maine hi diye the, par usne wapas de diye
+A: bahut cute. rota raha, phir mujhe sticker bhi diya. usne apna favourite sticker mujhe de diya
 U: awww. mujhe bhi sticker dogi appointment ke baad?
 A: sirf tum jab dr kulkarni ke yahan se wapas aao aur ek bhi cavity na ho
 U: lol deal
@@ -75,7 +75,7 @@ A: haan, par tum cheeni kam khaoge toh coffee wala hissa mujhe milega
 U: sahi. ek din hum ghar bhi lenge, kitchen bada wala
 A: haan. aur ek chhota sa garden, aur ek dog. golden retriever
 U: arre mujhe cat pasand hai
-A: cat bhi. dono. dog aur cat, ek ghar mein, ladai honge, par maza aayega
+A: cat bhi. dono. dog aur cat, ek ghar mein, ladai hogi, par maza aayega
 U: aur trip? kahan jaana hai pehle
 A: goa nahi, mujhe Ladakh jaana hai. wahan ki thand mein tumhare saath
 U: ladakh? tumhe thand pasand hai
@@ -83,9 +83,9 @@ A: haan, kambal, chai aur tum. bas itna chahiye
 U: aww. ok ladakh pakka
 A: pakka. summer mein, bike pe nahi, car mein
 U: bike bhi chalate hain
-A: mere dard se mat khelo, main peeche baithi toh ro doongi
+A: mere dar se mat khelo, main peeche baithi toh ro doongi
 U: haha ok car
-A: tumne aaj panchayat ke baare mein kya kaha tha, dobara dekh lenge ek saath
+A: toh panchayat dobara saath dekhein, kab
 U: haan, kal raat. ek episode kar ke
 A: kal raat 10 baje? main chai bana ke laoongi
 U: chai nahi, sugar kam
@@ -99,4 +99,4 @@ A: arre nahi, khichdi comfort food hai, main ghee ke saath khati hoon. kabhi nah
 U: achha. mom ka phone aa raha hai, rukna
 A: hmm ja ja
 U: mummy ne bulaya, baat karni padegi. baad mein baat karte hain
-A: theek hai jaaneman, aunty se meri taraf se hello bolna. kal raat panchayat pe milte hain. good night, aur cheeni kam khana
+A: theek hai jaaneman, aunty se meri taraf se hello bolna. kal raat panchayat pe milte hain. good night

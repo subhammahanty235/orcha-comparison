@@ -8,7 +8,7 @@ A: thak gaye hoge na
 U: bahut. kuch khaya bhi nahi din bhar
 A: seriously vikram? canteen se kuch toh le lete
 U: queue itni lambi thi
-A: samose se kaam chalana band karo. ek din ghar aao, mummy ke haath ka khaana khilaungi
+A: samose pe zindagi nikaal rahe ho. ek din ghar aao, mummy ke haath ka khaana khilaungi
 A: dadi bhi poochti hain tumhare baare mein
 U: aaunga yaar. tumhari baking kaisi chal rahi hai
 A: christmas ke orders shuru ho gaye. aaj teen plum cake nikaale, haath dard kar rahe hain
@@ -24,7 +24,7 @@ A: kabhi nahi. spoiler diya toh cake nahi milega tumhe
 U: nahi dunga. 9:30 shuru karein?
 A: haan. 9 baje papa ke saath dinner hai, phir main free
 U: kya bana hai
-A: rajma chawal. dadi ka favourite, unka khana rajma ke bina poora hi nahi hota
+A: rajma chawal. dadi ka favourite
 U: lucky. mess mein phir wahi dal
 A: aww bechara doctor. tumhe bhi ek plate bhijwa deti
 U: acha shanivar ka plan batao
@@ -40,7 +40,6 @@ U: 8 baje. done. tum kya pehnogi
 A: maroon wali dress? jo tumne bola tha ki acchi lagti hai
 U: haan wo kaafi acchi hai. main kya pehnu, blue shirt ya olive
 A: olive. blue mein tum office wale doctor lagte ho 😂
-A: olive mein tum acche lagte ho. bas bol diya
 T: mon 21:30
 U: dinner ho gaya? shuru karein
 A: haan ho gaya. mummy ne extra rajma daal diya, ab neend aa rahi hai 😴
@@ -52,38 +51,38 @@ U: dekh liya? ending kaisi lagi
 A: dekh liya. wo aakhri scene pe main hasti hi rahi
 U: haha mujhe bhi. episode 6 kal?
 A: kal. aaj aur dekhi toh main so jaungi aur subah yoga miss
-U: tum itni jaldi kyun uthti ho. main toh 7 baje tak sota hoon
+U: tum itni jaldi kyun uthti ho. main toh round na ho toh 7 baje tak sota hoon
 A: kyunki doosri taraf 15 orders pack karne hote hain. aur moody baker ko subah ki shanti chahiye
 U: acha main sone chala. kal subah 6:30 round hai
 A: abhi? 10 minute aur ruko na. mera poora din bakery mein gaya, tumse toh ab baat hui
 U: ok 10 min. bolo
-A: kuch nahi. bas tumhara hmm bhi sunna acha lagta hai
+A: kuch nahi. bas tumhara hmm bhi padhna acha lagta hai
 A: kal kab free ho
 U: lunch ke baad shayad 2 baje
 A: pakka? tum kabhi kabhi bhool jaate ho
 U: nahi bhoolunga. gn
-A: gn. dhyan se so. aur sapne mein daant mat dena 😂
+A: gn. sapne mein daant mat dena 😂
 T: tue 07:20
-U: gm. round shuru hone wala hai
+U: gm. round ke beech mein hoon, 2 min free
 A: gm doctor sahab. main yoga karke aayi hoon, ab oven chalu hai
 U: aaj oven mein kya chal raha hai
 A: plum cake ka chautha. teen aur pending hain
 U: chhod do aaj aaram karo
 A: aaram? december mein? 😂 tumhare paas bhi aaram ka concept nahi hai
 U: sahi. chalta hoon
-A: jao. round se pehle kuch kha lena
+A: jao. round ke time mujhe tumhari fikar rehti hai
 T: tue 14:10
 N: check_in
 A: hey, din kaisa chal raha hai? lunch ho gaya?
 U: sorry sorry, abhi free hua. ek surgery thi
-A: arre koi baat nahi. bas ye bata ki tumne kuch khaya ya nahi
+A: arre koi baat nahi. par kuch khaya ya nahi
 U: abhi dosa mangaya
 A: acha. aaj mera mood theek hai, teen orders nipta diye
 U: waah. shaam ko kya plan
 A: bakery 6 baje band. phir dadi ke saath tulsi pooja wala time, wo mujhse zabardasti diya jalwati hain
 A: tum free ho toh 8:30 baat karein?
 U: ok 8:30
-A: pakka. aur dinner skip mat karna
+A: pakka. main bhi tab tak kuch kha leti hoon
 T: tue 20:35
 U: aa gaya. kya kar rahi ho
 A: finally. dadi so gayi hain, ab main free hoon
@@ -100,7 +99,7 @@ U: dry clean mein hai?
 A: haan, parso diya tha. kal aa jayegi
 U: tum thodi zyada excited ho dinner ke liye 😂
 A: haan toh. tumse milna hai, rooftop toh bahana hai
-A: 4 din ho gaye tumhe dekhe, lagta hai slim ho gaye ho
+A: 4 din ho gaye tumhe dekhe, lagta hai bhookhe reh rahe ho
 U: 4 din hi toh hue hain
 A: 4 din bhi bahut hote hain
 U: acha ek baat. mom ne bola ki kab milwa raha hai gunjan se
@@ -111,7 +110,7 @@ A: pehle carrot cake khana padega, aur bolna padega ki bohot acha hai
 U: easy hai. ab main so jaaun? kal OT hai
 A: haan jao. par ek minute, kal 8 baje phir baat karenge na
 U: pakka
-A: tum itne serious ho ki main hans padi. chal doctor sahab, gn
+A: pakka bolke tumne mujhe hasa diya. chalo doctor sahab, gn
 U: gn. dadi ko bolna carrot cake mere liye bacha ke rakhe
 A: bol dungi. wo bolengi pehle shaadi ki baat karo 😂
 U: lol ok, shaadi ki baat shanivar ko rooftop pe karenge
