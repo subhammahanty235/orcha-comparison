@@ -641,13 +641,30 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   that reuses the 200 chats with more sampled replies (`--per-chat` ~20, they
   hold ~11k replies, only 1200 used); (2) app side: 16-message window and
   phrase-level repeat guard; (3) Hinglish long chats may be a 1.5B limit.
+- Done (2026-11-12, at the user's request): **run 12 is live on the VM.**
+  Adapter uploaded to `~/minillm/run12/adapter/` (SHA-256 matches), merged
+  with `run9/fuse_lora_torch.py` (196 layers) -> `models/orcha-run12-hf`,
+  f16 -> `orcha-run12-Q8_0.gguf`. Smoke test on port 8090 (`run9/vm_smoke.py`):
+  1-7 s per reply, clean text; same weak spots as run 11 (pills gave "10"
+  1/2, "my mom made me in a lab" 1/2, "real person? honestly? sometimes"
+  1/2). Found: since 2026-11-10 20:34 run 11 was served by a **hand-started
+  llama-server outside systemd** (`-c 8192 -np 4 --metrics`), with
+  `minillm.service` stopped; that process was stopped and the service is now
+  in charge again. Unit now: run 12 Q8_0, **`-c 8192`** (user approved),
+  `-t 2 --metrics`, same sampling flags; backup `minillm.service.bak-run11`.
+  Verified: active, enabled, `/props` = run 12, n_ctx 8192, 4 slots, 7.2
+  tok/s. Rollback: copy the backup over the unit (it points at run 11 Q8_0,
+  `-c 2048`), daemon-reload, restart. Login key with correct permissions is
+  `~/oci-bastion/` (the `~/Downloads` copy is 0644 and ssh refuses it).
+  Leftovers (not deleted, need the user's OK): run 9/10/11 `-hf` folders,
+  f16 and Q4 files, ~21 GB on the VM (55 GB free).
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
   varied greetings.
 - Pending (not started): app repeat-guard change (phrase loops, not only
   whole-reply similarity) and a ~16-message history window in the app.
-- Pending user decisions: VM `-c 8192`, restricting SSH to the user's IP or
+- Pending user decisions: restricting SSH to the user's IP or
   enabling fail2ban, and whether to keep the abliterated model in service.
   The user chose to keep the world-readable copy of the VM key in
   `~/Downloads/` (offered: `chmod 600`).
