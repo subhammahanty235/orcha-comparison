@@ -658,6 +658,20 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   `~/oci-bastion/` (the `~/Downloads` copy is 0644 and ssh refuses it).
   Leftovers (not deleted, need the user's OK): run 9/10/11 `-hf` folders,
   f16 and Q4 files, ~21 GB on the VM (55 GB free).
+- Done (2026-11-12): **Qwen3-4B speed/compression test on the VM** (2 CPUs).
+  Model: `backpropSukuna/Qwen3-4B-Instruct-Uncensored` (abliterated Qwen3-4B
+  Instruct-2507, Apache-2.0, template = official), untuned. Files in
+  `~/minillm/models/qwen3-4b-unc-{hf,f16,Q4_K_M,Q6_K,Q8_0}`, script and
+  `result.json` in `~/minillm/q3test/`. Results (`-t 2 -c 8192 -np 1`, run 12
+  still live on 8080):
+  f16 1.1 tok/s; Q4_K_M 3.5 tok/s, Q6_K 2.6, Q8_0 2.8. Prompt reading only
+  3-5 tok/s for all: a 1024-token history with no cache takes **4-5 min**;
+  a cached turn (one new message + 30 tokens out) 19-25 s. Greedy match vs
+  f16: Q8 4/8 (sim 0.88), Q6 1/8 (0.65), Q4 0/8 (0.50). Q4 differs in
+  wording, not garbled; Hinglish slightly sloppier. Verdict: generation is
+  usable with Q4_K_M, prompt reading is the blocker (any cache miss = minutes,
+  2 users at once = half speed each). Next idea (not run): Q4_0, which
+  llama.cpp repacks for ARM and may read prompts several times faster.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
