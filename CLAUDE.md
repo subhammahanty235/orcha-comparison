@@ -656,8 +656,11 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   tok/s. Rollback: copy the backup over the unit (it points at run 11 Q8_0,
   `-c 2048`), daemon-reload, restart. Login key with correct permissions is
   `~/oci-bastion/` (the `~/Downloads` copy is 0644 and ssh refuses it).
-  Leftovers (not deleted, need the user's OK): run 9/10/11 `-hf` folders,
-  f16 and Q4 files, ~21 GB on the VM (55 GB free).
+  Cleanup (2026-11-12, user ran it): VM `models/` now holds only
+  `orcha-run12-Q8_0.gguf` (live), `orcha-run11-Q8_0.gguf` (rollback) and
+  `qwen-abliterated-hf` (merge base for future runs); 78 GB free. Old unit
+  backups removed except `minillm.service.bak-run11`. All Qwen3-4B files
+  deleted. Mac keeps `models/base` and `adapters/run11`, `adapters/run12`.
 - Done (2026-11-12): **Qwen3-4B speed/compression test on the VM** (2 CPUs).
   Model: `backpropSukuna/Qwen3-4B-Instruct-Uncensored` (abliterated Qwen3-4B
   Instruct-2507, Apache-2.0, template = official), untuned. Files in
