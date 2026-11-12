@@ -23,5 +23,6 @@ steps_per_eval: 100
 val_batches: -1
 save_every: 100
 max_seq_length: 1536      # summary-writing examples reach 1286 tokens
+grad_checkpoint: true     # recompute activations: 16 GB Mac swapped hard without it
 seed: 0
 adapter_path: adapters/run13
