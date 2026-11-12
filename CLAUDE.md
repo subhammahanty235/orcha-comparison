@@ -688,6 +688,30 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   Run 12 on the same replay (M4, window 16): short and calm but "interview is
   tomorrow" (facts said done), dodges kiss, "i'm an old person", "quiz lady".
   Verdict: untuned 4B does not solve it and is too slow on 2 CPUs.
+- Done (2026-11-12): **run 13 prepared: running summaries.** Finding: the app
+  already had a summarizer (`conversation/background.go`, history fits
+  `AI_CONTEXT_TOKENS=2048`, older messages folded into a summary by the
+  utility model = the chat model when unset), but the compact prompt used for
+  Orcha never sent it, and run 12 can't write summaries (eval: its "summary"
+  is a chat reply). Changes:
+  - App (`orcha-companion`, committed alone): `compactContext` adds
+    `earlier: <summary>` as the last context line; summarizer input lines are
+    `(wed 21:30) User: ...` in the user's timezone; new summary rules (<=100
+    words, he/she, weekdays not "tomorrow", past plans as past); max 200 tokens.
+  - Data: `data/synth/claude/sumprep.py` -> `sumtasks/`, 759 summaries in
+    `summaries/` (checkpoints every 24 messages, Sonnet writers with
+    `summary-brief.md`, checked by `sumcheck.py`). `data/build.py`:
+    `SUMMARY_SYSTEM` (must equal the app text), windows start at the last
+    checkpoint >= 8 messages back and carry `earlier:`, `--sum-per-chat`
+    summary-writing examples, affection replies always kept.
+  - Build: `--synth --per-chat 20 --sum-per-chat 6` -> train 8606 examples
+    (2900 with a summary, 759 summary-writing), max 1286 tokens.
+    `configs/run13.yaml`: iters 8606, decay 8506, `max_seq_length 1536`.
+  - Eval: `harness/longchat_eval.py --summary` runs the app loop (model writes
+    its own summary when >32 unsummarized messages, keeps the last 9).
+  Next: user trains run 13; eval with `--summary` vs run 12 (`--window 16`);
+  then app: set `AI_CONTEXT_TOKENS` so the window is ~10-30 messages, deploy.
+  Not in run 13: asking back (writer brief fix), thinner redirects.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,

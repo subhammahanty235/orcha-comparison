@@ -26,9 +26,14 @@ import json
 import re
 import time
 
+import pathlib
+import sys
+
 import mlx.core as mx
 from mlx_lm import generate, load
 from mlx_lm.sample_utils import make_sampler
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "data"))
 
 # Each chat: persona config, start "day HH:MM", turns. Turns: "u: ..." user,
 # "t: day HH:MM" clock jump, "c: dates: ..." / "c: facts: ..." persistent
@@ -144,12 +149,23 @@ def clock_error(reply, hour):
     return None
 
 
-def run_chat(model, tok, chat, window, temp, seed, max_tokens):
+def summarize(model, tok, prev, msgs, times):
+    """The app's summary job (orcha-companion background.go), run by the model itself."""
+    from build import SUMMARY_SYSTEM  # data/build.py; identical to the app's text
+    lines = [f"({t}) {'User' if m['role'] == 'user' else 'Companion'}: " + m["content"].strip().replace("\n", " / ")
+             for m, t in zip(msgs, times)]
+    user = "CURRENT SUMMARY:\n" + (prev or "(empty)") + "\n\nNEW MESSAGES:\n" + "\n".join(lines) + "\n"
+    prompt = tok.apply_chat_template([{"role": "system", "content": SUMMARY_SYSTEM}, {"role": "user", "content": user}],
+                                     add_generation_prompt=True, tokenize=False)
+    return " ".join(generate(model, tok, prompt, max_tokens=200, sampler=make_sampler(temp=0.0)).split())
+
+
+def run_chat(model, tok, chat, window, temp, seed, max_tokens, summary=False):
     mx.random.seed(seed)
     sampler = make_sampler(temp=temp, top_p=0.95)
     day, hm = chat["start"].split()
     d, mins = DAYS.index(day), int(hm[:2]) * 60 + int(hm[3:])
-    ctx, hist, rows = {}, [], []
+    ctx, hist, rows, times, start, summ = {}, [], [], [], 0, ""
     stats = {"replies": 0, "reuse": 0, "clock": 0, "banned": 0, "long": 0}
     for t in chat["turns"]:
         kind, body = t[0], t[3:]
@@ -163,9 +179,17 @@ def run_chat(model, tok, chat, window, temp, seed, max_tokens):
             continue
         hist.append({"role": "user", "content": body})
         h = (mins // 60) % 24
+        times.append(f"{DAYS[d]} {h:02d}:{mins % 60:02d}")
+        new_summary = None
+        if summary and len(hist) - start > 32:
+            # like the app: fold everything but the last 9 messages into the summary
+            cut = len(hist) - 9
+            summ = new_summary = summarize(model, tok, summ, hist[start:cut], times[start:cut])
+            start = cut
         block = "\n".join([f"time: {DAYS[d]} {h:02d}:{mins % 60:02d}, {part_of_day(h)}"] +
-                          [f"{k}: {ctx[k]}" for k in ("dates", "facts") if k in ctx])
-        shown = hist if not window else hist[-window:]
+                          [f"{k}: {ctx[k]}" for k in ("dates", "facts") if k in ctx] +
+                          ([f"earlier: {summ}"] if summ else []))
+        shown = hist[start:] if summary else hist if not window else hist[-window:]
         while shown and shown[0]["role"] != "user":
             shown = shown[1:]
         prompt = tok.apply_chat_template([{"role": "system", "content": chat["persona"]}] + shown +
@@ -184,8 +208,12 @@ def run_chat(model, tok, chat, window, temp, seed, max_tokens):
             flags.append("long")
         stats["replies"] += 1
         for f in flags:
-            stats[f.split(":")[0]] += 1
+            if not f.startswith("new summary"):
+                stats[f.split(":")[0]] += 1
         hist.append({"role": "assistant", "content": reply})
+        times.append(times[-1])
+        if new_summary:
+            flags.append("new summary: " + new_summary)
         rows.append((f"{DAYS[d]} {h:02d}:{mins % 60:02d}", body, reply, flags))
         mins += 2
         if mins >= 24 * 60:
@@ -203,6 +231,8 @@ def main():
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--temp", type=float, default=0.5)
     ap.add_argument("--max-tokens", type=int, default=80)
+    ap.add_argument("--summary", action="store_true",
+                    help="run 13 app mode: the model folds old messages into a running summary (ignores --window)")
     args = ap.parse_args()
 
     model, tok = load(args.model, adapter_path=args.adapter)
@@ -211,7 +241,7 @@ def main():
     out, summary, t0 = [], [], time.time()
     for chat in LONG_CHATS:
         for seed in range(args.seeds):
-            rows, st = run_chat(model, tok, chat, args.window, args.temp, seed, args.max_tokens)
+            rows, st = run_chat(model, tok, chat, args.window, args.temp, seed, args.max_tokens, args.summary)
             for k in total:
                 total[k] += st[k]
             line = f"{chat['title']} (seed {seed}): " + ", ".join(f"{k} {v}" for k, v in st.items())
@@ -224,7 +254,7 @@ def main():
     tot = ", ".join(f"{k} {v}" for k, v in total.items())
     print("TOTAL:", tot)
     with open(args.out_md, "w") as f:
-        f.write(f"# Long-chat eval: {label}\n\nHistory window {args.window or 'all'} messages, temp {args.temp}, "
+        f.write(f"# Long-chat eval: {label}\n\nHistory {'running summary + last 9-32' if args.summary else 'window ' + str(args.window or 'all')} messages, temp {args.temp}, "
                 f"{args.seeds} seeds, {time.time() - t0:.0f} s. Flags are hints; read the replies.\n\n"
                 f"**Total:** {tot}\n\n" + "\n".join(f"- {s}" for s in summary) + "\n" + "\n".join(out) + "\n")
     with open(args.out_md.replace(".md", ".json"), "w") as f:

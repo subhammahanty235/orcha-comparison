@@ -10,7 +10,11 @@ train only with --synth: each chat gives --per-chat sampled replies, each with
 only the last --window messages of history (what the app should send), so an
 example stays short and the set stays a sane size.
 
-Usage: .venv/bin/python data/build.py [--synth] [--per-chat 6] [--window 16]
+Run 13: chats with summaries in data/synth/claude/summaries/ start each window
+at the last summary checkpoint (at least 8 messages back) and add the summary as
+an "earlier:" context line; --sum-per-chat adds examples of writing the summary.
+
+Usage: .venv/bin/python data/build.py [--synth] [--per-chat 6] [--window 16] [--sum-per-chat 2]
 """
 import ast
 import argparse
@@ -26,7 +30,21 @@ REPO = ROOT.parent
 
 # Lines the app may send in its per-turn context block (a system message right
 # after the newest user message; see docs/style-guide.md section 1).
-CONTEXT_KEYS = ("time", "state", "dates", "facts", "mood")
+CONTEXT_KEYS = ("time", "state", "dates", "facts", "mood", "earlier")
+
+# Run 13: the app folds messages that leave the history window into a running
+# summary, written by this same model and sent as the "earlier:" context line.
+# Must stay identical to summarySystem in
+# orcha-companion/backend/internal/conversation/background.go.
+SUMMARY_SYSTEM = """You keep a running summary of a long chat between him (the user) and her (the companion), so she remembers what came before.
+Update CURRENT SUMMARY with NEW MESSAGES and reply with the new summary only.
+Rules: at most 100 words, one paragraph of plain English, "he" for the user and "she" for the companion.
+Keep what he shared (work, plans, people, feelings), what she said about herself (what she did, ate, promised), what they agreed, questions or promises still open, and the mood at the end. Drop small talk that no longer matters.
+Pin events to a weekday and part of day using the message times; never write today, tomorrow, yesterday or tonight. Write plans whose time has passed as past.
+Only what the messages say; never add details."""
+STALE_WORDS = re.compile(r"\b(today|tomorrow|yesterday|tonight)\b", re.I)
+AFFECTION = re.compile(r"\b(kiss|kissi|hug|love (u|you)|miss (u|you)|i love|pappi|jhappi)", re.I)
+MIN_RECENT = 8  # a window after a summary keeps at least this many messages
 
 
 def eval_messages():
@@ -101,7 +119,40 @@ def build(name, banned, synth=None):
     print(f"  tags: {dict(tags.most_common())}")
 
 
-def build_synth(banned, per_chat, window):
+def load_summaries(d):
+    """{chat id: {checkpoint: summary}} from Claude's summary files (run 13)."""
+    out, bad = {}, []
+    for f in sorted(d.glob("*.json")):
+        data = json.loads(f.read_text())
+        cps = {}
+        for c in data["checkpoints"]:
+            text = " ".join(c["summary"].split())
+            if len(text.split()) > 110 or STALE_WORDS.search(text):
+                bad.append(f"{data['id']}@{c['through']}")
+                continue
+            cps[c["through"]] = text
+        out[data["id"]] = cps
+    if bad:
+        print(f"summaries skipped (too long or stale words): {len(bad)}: {' '.join(bad[:20])}")
+    return out
+
+
+def summary_example(msgs, pos, prev, cp, prev_summary, target):
+    """The app's summary job: current summary + messages prev+1..cp -> summary at cp."""
+    lines, t = [], ""
+    for n in range(prev + 1, cp + 1):
+        k = pos[n - 1]
+        m = msgs[k]
+        if m["role"] == "user" and k + 1 < len(msgs) and msgs[k + 1]["role"] == "system":
+            t = msgs[k + 1]["content"].split(",")[0].replace("time: ", "")
+        who = "User" if m["role"] == "user" else "Companion"
+        lines.append(f"({t}) {who}: " + m["content"].strip().replace("\n", " / "))
+    user = ("CURRENT SUMMARY:\n" + (prev_summary or "(empty)") + "\n\nNEW MESSAGES:\n" + "\n".join(lines) + "\n")
+    return {"messages": [{"role": "system", "content": SUMMARY_SYSTEM}, {"role": "user", "content": user},
+                         {"role": "assistant", "content": target}]}
+
+
+def build_synth(banned, per_chat, window, sum_per_chat=0):
     """Windowed examples from long synthetic chats (see the module docstring)."""
     # Claude's review layer (never edits Codex's files): reply patches applied
     # only when the old text still matches, and chats rejected outright.
@@ -115,7 +166,8 @@ def build_synth(banned, per_chat, window):
     if (cdir / "rejected.txt").exists():
         rejected = {l.split()[0] for l in (cdir / "rejected.txt").read_text().splitlines()
                     if l.strip() and not l.startswith("#")}
-    out, n, applied, stale = [], 0, 0, 0
+    sums = load_summaries(cdir / "summaries")
+    out, n, applied, stale, with_sum, sum_ex, n_warm = [], 0, 0, 0, 0, 0, 0
     for src in sorted((ROOT / "synth").glob("long-*.jsonl")):
         for i, line in enumerate(src.read_text().splitlines(), 1):
             if not line.strip():
@@ -135,14 +187,37 @@ def build_synth(banned, per_chat, window):
             msgs = conv["messages"]
             replies = [j for j, m in enumerate(msgs) if m["role"] == "assistant"]
             rng = random.Random(conv["meta"]["id"])
-            for j in sorted(rng.sample(replies, min(per_chat, len(replies)))):
-                hist = [m for m in msgs[1:j] if m["role"] != "system"][-window:]
+            cps = sums.get(conv["meta"]["id"], {})
+            pos = [k for k, m in enumerate(msgs) if k and m["role"] != "system"]  # message n -> msgs[pos[n-1]]
+            # always train on her replies to affection (kiss/hug/love/miss), then fill randomly
+            warm = [j for j in replies if AFFECTION.search(msgs[pos[pos.index(j) - 1]]["content"])]
+            rest = [j for j in replies if j not in warm]
+            picked = warm + rng.sample(rest, max(0, min(per_chat - len(warm), len(rest))))
+            n_warm += len(warm)
+            for j in sorted(picked):
+                r = pos.index(j) + 1
+                c = max((cp for cp in cps if cp <= r - MIN_RECENT), default=0)
+                if c:
+                    hist = [msgs[pos[i]] for i in range(c, r - 1)]
+                else:
+                    hist = [m for m in msgs[1:j] if m["role"] != "system"][-window:]
                 while hist and hist[0]["role"] != "user":
                     hist = hist[1:]
-                ctx = [msgs[j - 1]] if msgs[j - 1]["role"] == "system" else []
+                ctx = [dict(msgs[j - 1])] if msgs[j - 1]["role"] == "system" else []
+                if c:
+                    line = "earlier: " + cps[c]
+                    ctx = [{"role": "system", "content": (ctx[0]["content"] + "\n" + line) if ctx else line}]
+                    with_sum += 1
                 out.append({"messages": [msgs[0]] + hist + ctx + [msgs[j]]})
+            if cps and sum_per_chat:
+                order = sorted(cps)
+                for cp in sorted(rng.sample(order, min(sum_per_chat, len(order)))):
+                    prev = max((x for x in order if x < cp), default=0)
+                    out.append(summary_example(msgs, pos, prev, cp, cps.get(prev, ""), cps[cp]))
+                    sum_ex += 1
     print(f"synth: {n} long chats ({len(rejected)} rejected, {applied} patches applied, {stale} stale) -> "
-          f"{len(out)} examples ({per_chat} per chat, window {window})")
+          f"{len(out)} examples ({per_chat} per chat, window {window}; {with_sum} with a summary, "
+          f"{sum_ex} summary-writing, {n_warm} affection replies always kept)")
     return out
 
 
@@ -151,9 +226,11 @@ if __name__ == "__main__":
     ap.add_argument("--synth", action="store_true", help="add windowed examples from data/synth/long-*.jsonl to train")
     ap.add_argument("--per-chat", type=int, default=6)
     ap.add_argument("--window", type=int, default=16)
+    ap.add_argument("--sum-per-chat", type=int, default=2, help="summary-writing examples per long chat (run 13)")
     args = ap.parse_args()
     banned = eval_messages()
-    synth = {"per_chat": args.per_chat, "window": args.window} if args.synth else None
+    synth = ({"per_chat": args.per_chat, "window": args.window, "sum_per_chat": args.sum_per_chat}
+             if args.synth else None)
     try:
         for name in ("train", "valid"):
             build(name, banned, synth)
