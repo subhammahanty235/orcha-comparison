@@ -712,6 +712,19 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   Next: user trains run 13; eval with `--summary` vs run 12 (`--window 16`);
   then app: set `AI_CONTEXT_TOKENS` so the window is ~10-30 messages, deploy.
   Not in run 13: asking back (writer brief fix), thinner redirects.
+- User decisions (2026-11-13): **English only** from now on for new data and
+  evals (existing Hinglish data stays). **Asking back** is a priority, in data
+  (she answers and asks back every 3-5 replies, always after his questions)
+  and in code (app adds a context hint like `note: ask him something back`
+  when she hasn't asked in a while; train on that line). Loops: later, the user
+  wants an out-of-the-box approach. **Checking:** user proposed a second 1.5B
+  checking every reply against the summary. Agreed plan: check the summary
+  when it is written (rare, cheap); a reply check only if the run 13 eval
+  shows replies contradict the summary often, done by the same model (trained
+  ok/conflict task, made by corrupting replies), only on replies that mention
+  events/times/promises; a second model would compete for the 2 CPUs.
+  Order: eval run 13 (`--summary`, English) -> run 14 data (asking back + hint)
+  -> summary check -> app hint, then loops.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
