@@ -672,6 +672,19 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   usable with Q4_K_M, prompt reading is the blocker (any cache miss = minutes,
   2 users at once = half speed each). Next idea (not run): Q4_0, which
   llama.cpp repacks for ARM and may read prompts several times faster.
+- Done (2026-11-12): **untuned Qwen3-4B Q4_K_M chat test on the VM**
+  (`~/minillm/q3test/vmeval.py`, chats in `vmchats.json`, output
+  `chat-q4.json`): replay of the user's bad app chat (non-sexual beats) plus
+  the "hinglish full day" eval chat, full history, plain-English style guide
+  as system prompt. English: warm, gives kisses, asks back, accepts
+  corrections, answered "sleep or me" properly; but 3-4 line replies with
+  2-3 emojis, and a stuck motif ("firefly / you'd protect me / what if we just
+  stay like this") in ~15 of 29 replies. Hinglish: collapsed into one loop
+  ("ek chalak dino ki tarah feel kar rahi hoon... tum kisi ke saath kaise
+  hain?") from reply 3 to the end. Speed: **35-80 s per reply** with one user.
+  Run 12 on the same replay (M4, window 16): short and calm but "interview is
+  tomorrow" (facts said done), dodges kiss, "i'm an old person", "quiz lady".
+  Verdict: untuned 4B does not solve it and is too slow on 2 CPUs.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
