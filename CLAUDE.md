@@ -725,6 +725,16 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   events/times/promises; a second model would compete for the 2 CPUs.
   Order: eval run 13 (`--summary`, English) -> run 14 data (asking back + hint)
   -> summary check -> app hint, then loops.
+- Run 13 eval (2026-11-13, `chats/m4-run13-long-sum.md`, `--summary`): replies
+  as good as run 12 w16 (300 replies, reuse 12 vs 7, clock 0, banned 1, long 0
+  vs 1). Summaries keep the real events (meals, plans, interview outcome) but
+  invent things: his name in 3 of 6 chats (when his name never appears in the
+  messages; 290 of 759 training summaries open with his name), his job ("a
+  lawyer"), once the wrong day (interview "wed" instead of thu), and once
+  copied her "i'm an AI companion" slip. Replies did not visibly contradict
+  summaries. Verdict: no reply checker; fix summaries in run 14 (no names in
+  summary targets, more summary examples, a code check that rejects a summary
+  naming people or numbers absent from the input). Not deployed.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
