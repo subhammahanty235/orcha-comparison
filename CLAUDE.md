@@ -744,7 +744,26 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   real Tele-MANAS 14416, "my mom made me" again, 15-year-old handled. Unit:
   only the model path changed; backup `minillm.service.bak-run12`. Rollback:
   copy it over the unit, daemon-reload, restart. Leftovers to delete:
-  `models/orcha-run13-f16.gguf`, `models/orcha-run13-hf` (4.5 GB).
+  `models/orcha-run13-f16.gguf`, `models/orcha-run13-hf` (4.5 GB) (deleted
+  2026-11-13, 76 GB free).
+- User chats with run 13 (2026-11-13, two local users): better than run 12
+  (accepts kisses, keeps a thread like "the cake" for ~25 messages, natural
+  tone). No summary was written yet (both chats < window). **No cross-user
+  mixing**: requests are built per user, no memories exist, llama-server
+  slots only reuse identical prefixes; shared motifs (cake 931x, "my brother"
+  165x in train.jsonl) are training habits. Found: the compact persona line
+  dropped nationality, occupation, interests, biography and the user's own
+  description, so she invented her city/job and changed it per message.
+  Fixed in the app (orcha-companion 38f4331): `from:`, `job:`, `likes:`,
+  `about:` keys, documented in `docs/model-requirements.md`.
+- **Run 14 plan** (agreed 2026-11-13, not started): (1) training data with
+  the new profile keys, plus examples where he asks about her and she stays
+  consistent with them; (2) asking back every 3-5 replies + `note: ask him
+  something back` hint; (3) summaries without names, ~2000 summary examples;
+  English only. App, in parallel: replace helpline numbers she writes with
+  `CRISIS_RESOURCES`; reject a new summary that names people/numbers absent
+  from its input; the asking-back hint. Later: loops (user's idea), a
+  bigger VM for a 3-4B model.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
