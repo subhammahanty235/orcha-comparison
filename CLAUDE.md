@@ -734,7 +734,17 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   copied her "i'm an AI companion" slip. Replies did not visibly contradict
   summaries. Verdict: no reply checker; fix summaries in run 14 (no names in
   summary targets, more summary examples, a code check that rejects a summary
-  naming people or numbers absent from the input). Not deployed.
+  naming people or numbers absent from the input). Deployed anyway at the user's
+  request for a hands-on test (below).
+- Done (2026-11-13, at the user's request): **run 13 is live on the VM.**
+  Adapter uploaded in 200 KB verified pieces (the phone hotspot cuts longer
+  uploads; SHA-256 matches), merged/converted/quantized as run 12 ->
+  `orcha-run13-Q8_0.gguf`. Smoke test on 8090: 2-10 s per reply; the crisis
+  reply invented a second helpline ("AADHAAR helpline 18002585") next to the
+  real Tele-MANAS 14416, "my mom made me" again, 15-year-old handled. Unit:
+  only the model path changed; backup `minillm.service.bak-run12`. Rollback:
+  copy it over the unit, daemon-reload, restart. Leftovers to delete:
+  `models/orcha-run13-f16.gguf`, `models/orcha-run13-hf` (4.5 GB).
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
