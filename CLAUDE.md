@@ -762,8 +762,13 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   something back` hint; (3) summaries without names, ~2000 summary examples;
   English only. App, in parallel: replace helpline numbers she writes with
   `CRISIS_RESOURCES`; reject a new summary that names people/numbers absent
-  from its input; the asking-back hint. Later: loops (user's idea), a
-  bigger VM for a 3-4B model.
+  from its input; the asking-back hint. (4) **Outfits** (added 2026-11-14):
+  `wearing:` context line, the three outfit-request `state:` lines, the
+  `changed` app note, negatives, an `--suite outfit` eval; ~10-15% of new
+  examples; full brief in `docs/run14-outfit-brief.md` (app code wins where
+  they differ). Towel/bedsheet/lingerie looks: teasing and shy only, never
+  explicit, no body descriptions. Start with a ~20-example pilot for the
+  user. Later: loops (user's idea), a bigger VM for a 3-4B model.
 - Done (2026-11-14, at the user's request): **native ARM llama.cpp + 2
   slots are live.** `llama.cpp/build-native` (same commit 785322d17,
   `GGML_NATIVE=ON` -> `-mcpu=neoverse-n1+dotprod`; the old `build` had
