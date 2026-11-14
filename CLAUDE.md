@@ -782,6 +782,20 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   per slot = `AI_CONTEXT_TOKENS`), backup `minillm.service.bak-prenative`
   (old build, `-c 8192`, 4 slots). Live check: ~0.9-1.5 s for a short reply.
   Keep `llama.cpp/build` for rollback. Bench files in `~/minillm/bench/`.
+- Done (2026-11-14, at the user's request): **the app is live at
+  https://orcha.buildwithsubham.tech** (temporary; DNS A record at the
+  registrar, orderbox). orcha-companion 9bfce94 deployed from `~/orcha` with
+  `deploy/compose.prod.yml` (see `deploy/README.md`): Caddy on 80/443 with a
+  Let's Encrypt cert; web app, API, Postgres and the model on 127.0.0.1 only.
+  Invite-only sign-ups (`SIGNUP_CODE` in `~/orcha/deploy/.env`, chmod 600,
+  with `ENCRYPTION_KEY` and `POSTGRES_PASSWORD`, generated on the VM; the
+  user must back up `ENCRYPTION_KEY`). Opened TCP 80/443 in the OCI security
+  list (user), VM iptables (`/etc/iptables/rules.v4`, backup
+  `rules.v4.bak-2026-11-14`) and ufw. fail2ban installed (sshd jail). Open
+  items: rpcbind listens on 0.0.0.0:111 (blocked by the firewall, unused,
+  could be disabled); no database backups yet; no email provider (password
+  reset disabled in production); `TestAvailabilityControlsNeverBlockChat`
+  fails on the user's latest commit; stale `api.treeko.space` A record.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
