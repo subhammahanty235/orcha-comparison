@@ -764,6 +764,24 @@ Fine-tuning should also teach safe behaviour, but the code layer stays.
   `CRISIS_RESOURCES`; reject a new summary that names people/numbers absent
   from its input; the asking-back hint. Later: loops (user's idea), a
   bigger VM for a 3-4B model.
+- Done (2026-11-14, at the user's request): **native ARM llama.cpp + 2
+  slots are live.** `llama.cpp/build-native` (same commit 785322d17,
+  `GGML_NATIVE=ON` -> `-mcpu=neoverse-n1+dotprod`; the old `build` had
+  `GGML_NATIVE=OFF`). llama-bench, run 13 Q8_0, 2 threads: prompt 11.2 ->
+  59.4 tok/s, generation 7.7 -> 14.0 tok/s. Load test (`harness/slotbench.*`:
+  two users chatting at once, 4 s think time, 50-token replies, plus a
+  1076-token summary job; 14 replies), median / worst seconds:
+  old 1 slot first token 28.6 / 168, full reply 36.0 / 175;
+  old 2 slots 23.9 / 107, 40.4 / 170;
+  native 1 slot 6.2 / 40, 10.5 / 44;
+  native 2 slots 6.7 / 27, 14.5 / 35.
+  Chose **2 slots**: with one active user a second slot costs nothing, and a
+  reply no longer waits ~30-40 s behind a summary job (which the app queues
+  right after a user message); 1 slot only wins when two users type at the
+  same moment. Unit: `build-native/bin/llama-server`, `-c 4096 -np 2` (2048
+  per slot = `AI_CONTEXT_TOKENS`), backup `minillm.service.bak-prenative`
+  (old build, `-c 8192`, 4 slots). Live check: ~0.9-1.5 s for a short reply.
+  Keep `llama.cpp/build` for rollback. Bench files in `~/minillm/bench/`.
 - Ready for run 7 (not built into `data/mlx/` yet): batch 20 in
   `data/train.jsonl` (390 conversations): crisis/self-harm with the helpline
   in the *first* reply, selfie/voice/call/location refusals, guilt trips,
